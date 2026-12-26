@@ -2,7 +2,7 @@
 
 **Scope**: S104 cliff-face migration (`tools/art/render_wall.py`,
 `tools/art/post_wall.py`, `build_tiles.py` wall wiring,
-`tools/art/render/wall_cliff_f0.png` → `wall_{sx,sy,corner}.png`,
+generated intermediate `wall_cliff_f0.png` in the render directory → `wall_{sx,sy,corner}.png`,
 `assets/tiles.png`, `docs/reviews/s104-cliffs.png`). Read-only cold audit
 by a context-free subagent; findings verified against the working-tree
 pixels, independent Blender probes (5.2.3, same binary as the pipeline),
@@ -62,13 +62,13 @@ right by accident, not by the stated spec.
   the same drop-depths 5/10.
 - **Atlas plumbing**: `assets/tiles.json` byte-identical to HEAD (same
   23-cell order); `wall_sx` atlas region byte-identical to
-  `render/wall_sx.png`; `build_tiles.py` keeps stair/marker procedural.
+  local render output `wall_sx.png`; `build_tiles.py` keeps stair/marker procedural.
 - **Determinism**: re-running `render_wall.py` reproduces the committed
   `wall_cliff_f0.png` byte-for-byte.
 - **Smoke**: 971 checks / 0 failures (skip count flips 0↔1 between runs —
   env-dependent net skip, pre-existing); no new ObjectDB-leak banner.
-- **Hygiene**: `git status` shows only stage files; `tools/art/render/`
-  + `__pycache__` ignored, `render/.gdignore` present; ROADMAP/HANDOFF/
+- **Hygiene**: `git status` shows only stage files; the generated render directory under `tools/art/`
+  + `__pycache__` ignored, the local render directory’s `.gdignore` present; ROADMAP/HANDOFF/
   PROVENANCE updated; fully procedural (no licensing surface).
 
 ## Notes for the parent

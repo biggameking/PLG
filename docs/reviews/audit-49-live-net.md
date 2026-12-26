@@ -6,7 +6,7 @@ over ENet loopback and a 3-round lifecycle soak.
 
 ## Live session (tools/net_host.gd + tools/net_join.gd)
 
-- Host writes `tools/net_host_state.txt` (seed, day/tod, peer sampling);
+- Host writes the temporary `net_host_state.txt` in `tools/` (seed, day/tod, peer sampling);
   join reads it and asserts over the real wire: **4/0** —
   host ghost visible (pid 1), world seed synced (79977), 26 kin spawned
   locally, day synced.
@@ -15,7 +15,7 @@ over ENet loopback and a 3-round lifecycle soak.
   `r_retract` (field pal balls up), `orphan_guest_kin` (roster survives
   under the tag), `peer_tags`/`chat_last` pruning, `peer_left` broadcast.
 - Repro: run `net_host.gd` headless first, then `net_join.gd`; verdict in
-  `tools/net_join_out.txt`.
+  the generated `net_join_out.txt` in `tools/`.
 
 ## Leak soak (tools/leak_probe.gd)
 

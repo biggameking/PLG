@@ -23,7 +23,7 @@ misplaced marks on shipped species, plus a post-stage blind spot.
 | 8 | LOW | eye z-clamp was a global height fraction; grazing/low-snout rigs get eyes dragged off the muzzle; xy unclamped | band clamp `t.z ± 0.35s` + horizontal offset cap `0.6s`; nose floor relative to tail |
 | 9 | LOW | dead code: `rest_m`, `ACCESSORY_SIDS`, inner `import colorsys` | removed |
 | 10 | LOW | `hide_render=False` unhid author-hidden helpers/cutters | only unhide when `not o.hide_get()` |
-| 11 | LOW | `tools/art/render/` had no `.gdignore` (import churn) | added |
+| 11 | LOW | the generated render directory under `tools/art/` had no `.gdignore` (import churn) | added |
 | 12 | LOW | `setup_visuals` bare `load()` → null texture possible | chest.png fallback per the load contract |
 | 13 | LOW | fixed `/tmp/mesh_*` paths; batch only covered CFG_EXT (107) — hand CFGs had no batch signal; PROVENANCE stale "8 accessory species still primitive" | `mktemp -d`; batch list now emits hand entries (blend resolved from `# Xxx.blend` comment + src walk, fenjelly→Sheep) = 116; PROVENANCE corrected |
 
@@ -36,7 +36,7 @@ misplaced marks on shipped species, plus a post-stage blind spot.
 - `mesh_map_gen.py` byte-deterministic (regen → zero-diff)
 - 10/10 accessory species present (8 generated + 2 hand), matches
   `rig_auto.ACCESSORY` exactly
-- no PCK leak path: `tools/art/render/` gitignored + export-excluded +
+- no PCK leak path: the generated render directory under `tools/art/` gitignored + export-excluded +
   `.gdignore`; `src/` `.gdignore` covers blends; `assets/kin/` conforming
 
 ## Regen evidence

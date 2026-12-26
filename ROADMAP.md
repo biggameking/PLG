@@ -1,4 +1,6 @@
 # PLG → Kinbound — staged production plan
+> **当前入口**　[产品需求与进度](docs/README.md) · [下一阶段计划](docs/execution-plan/roadmap.md)。以下为历次阶段记录，早期 NEXT 和 IN PROGRESS 仅反映当时状态。
+
 
 Audit baseline (2026-11-10): feature-rich a Palworld-inspired demake, 391-check smoke suite
 green, but commercially blocked by IP reuse, placeholder art/audio, no product
@@ -280,7 +282,7 @@ build-tools/apksigner).
   `touch_down` used different radius tables — taps in the ring gap either
   double-fired or went dead; shared `joy_grab_r`/`btn_r` helpers now.
   Two `log_msg` literals bypassed tr() so zh rows were dead. package.sh
-  zipped `export/.` including dotfiles — now cleans first and zips
+  zipped the entire generated export directory including dotfiles — now cleans first and zips
   `index.*`/`*` exactly. LOW: joy_idx cleared on load_game, dodge roll
   steers with touch_vec, demolish refuses now net_note the guest (via the
   peer-guarded `note_remote`, zh-localized), foreign-build test covers
@@ -1878,7 +1880,7 @@ smoke **1004/0/0skip**
 真进程、真 ENet :7777、真输入事件——guest 的每个动词走生产代码路径。
 
 **HOST 9/9 × JOIN 7/7，双种子连过（41447/6292）**。证据
-`s117-net-guest/chop/gone.png`：ghost 落场、thwack 浮字、断线后消失。
+[guest](docs/reviews/s117-net-guest.png)、[chop](docs/reviews/s117-net-chop.png)、[gone](docs/reviews/s117-net-gone.png)：ghost 落场、thwack 浮字、断线后消失。
 
 | 门 | 证明形态 |
 |---|---|

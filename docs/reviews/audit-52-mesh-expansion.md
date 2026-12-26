@@ -33,4 +33,4 @@ generated config reproduces deterministically.
   no-WARN surfaced. Counted-ok ≠ verified-ok is a recurring class
   (audit-51 batch exit-code, audit-46 recipe gate).
 - Blender-script probes belong outside `assets/` — anything in a PCK-included
-  dir ships. Probe prefix convention now expected in `tools/art/render/`.
+  dir ships. Probe prefix convention now expected in the generated render directory under `tools/art/`.

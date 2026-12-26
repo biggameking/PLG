@@ -34,7 +34,7 @@ grotto chamber). Balance sim: 0 failures.
 
 ## Evidence
 
-- `tools/shot_s76.gd` → `/tmp/plg-s76-map.png` (+ zoom): five violet spire
+- [archived shot_s76.gd](../../tools/archive/shot_s76.gd) → `/tmp/plg-s76-map.png` (+ zoom): five violet spire
   pings on charted ground, one hollow (broken), gold X, orange player dot.
 
 ## Guide

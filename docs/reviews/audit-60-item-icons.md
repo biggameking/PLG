@@ -95,7 +95,7 @@ smoke pins, `docs/reviews/s107-items-*.png`. AGENTS.md contract read first.
 Explore mode had no exec tool: could not run `git status`/`git diff --stat`.
 On-disk inventory consistent with S107 scope (hud.gd, 12 PNGs+imports,
 render_item.py, post_item.py, shot_items.gd, smoke pins, 3 screenshots).
-`tools/art/render/` is gitignored. **Parent: run `git status --porcelain` and
+the generated render directory under `tools/art/` is gitignored. **Parent: run `git status --porcelain` and
 `git diff --stat` to confirm nothing else is staged.**
 
 ## Verdict

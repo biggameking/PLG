@@ -18,7 +18,7 @@ Reviewer: context-free subagent (read-only audit of commit `3832d99` + tree).
 | M5 | Orb items described as "spheres" | Display strings unified to orb |
 | L1 | `class_name Pal` left in renamed file; `Pal` type refs everywhere | `Pal`→`Kin` across all .gd |
 | L2 | `pal_bait`/`pal_fluid` ids survived | →`kin_bait`/`kin_fluid` + migrate entries |
-| L3 | orphan `src/pal.gd.uid` | Removed |
+| L3 | orphan `pal.gd.uid` formerly in `src/` | Removed |
 | L4 | stale `.import` dest paths for 7 second-pass names | Repaired + re-imported |
 | L5 | `export_path=PLG.exe`, `com.plg.game` package id | →kinbound |
 | L6 | ROADMAP acceptance grep listed NEW names (backwards, could never pass) | Replaced by committed `tools/check_ip.sh` |

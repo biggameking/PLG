@@ -6,7 +6,7 @@ Every non-original source used by the art pipeline. CC0/CC-BY only.
 |---|---|---|---|
 | fenjelly rig | built by hand in `render_kin.py` from Blender primitives | original work | `assets/kin/fenjelly_f{0,1}.png` |
 | auto rigs | `tools/art/rig_auto.py` → `rigs_gen.py` — 13 archetypes parameterized from `species_dump.json` (body/color/elements), seeded per id | original work | primitive route retired — all species ship mesh sprites; `rig_auto.ACCESSORY` remains the identity-mark reference for the mesh accessory layer |
-| farm animals pack — `Sheep/Cow/Pig/Horse.blend` (lowpoly meshes + armatures + Idle/Walk/Run/Jump/Death actions) | `tools/art/src/farm_animals/` — Quaternius (patreon.com/quaternius), opengameart.org/content/lowpoly-animated-farm-animal-pack | CC0 1.0, `License.txt` in-tree | Sheep→fenjelly; Cow→piplump/ripbell/statchew/snovmool/cindchew(crest via accessory layer); Pig→digsnout/loampuff; Horse→dozantler/petalantler/statstride/snovfawn/snovstride(halo via accessory layer); Llama/Pug/Zebra unused |
+| farm animals pack — `Sheep.blend`, `Cow.blend`, `Pig.blend`, `Horse.blend` (lowpoly meshes + armatures + Idle/Walk/Run/Jump/Death actions) | `tools/art/src/farm_animals/` — Quaternius (patreon.com/quaternius), opengameart.org/content/lowpoly-animated-farm-animal-pack | CC0 1.0, `License.txt` in-tree | Sheep→fenjelly; Cow→piplump/ripbell/statchew/snovmool/cindchew(crest via accessory layer); Pig→digsnout/loampuff; Horse→dozantler/petalantler/statstride/snovfawn/snovstride(halo via accessory layer); Llama/Pug/Zebra unused |
 | `render_src.py` | renders a source `.blend` for inspection | original work | tooling only |
 
 ## Quaternius "Animal Pack Vol.2" (CC0 1.0)

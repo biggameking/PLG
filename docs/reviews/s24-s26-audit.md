@@ -19,7 +19,7 @@ packaging). 1 HIGH / 3 MED / 9 LOW — all landed, smoke 555/0.
   ate the LMB without firing the verb. One radius table both directions.
 - `log_msg` stores raw text; two call sites skipped `tr()` so the zh
   rows for the welcome/day-1 strings were dead.
-- `package.sh` shipped `export/web/.` — dotfiles included — and assumed
+- `package.sh` shipped the entire generated Web directory under export — dotfiles included — and assumed
   `embed_pck` stays on (zipped only the .exe). Now cleans export dirs,
   zips `index.*` / `*`, VER fallback reachable under pipefail.
 

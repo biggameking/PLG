@@ -46,9 +46,9 @@ clipping pin that is structurally dead.
   ≥8-px ring for any blob and INK (28,26,46) satisfies the dark-pixel test;
   `load_from_file` reads source bytes, so the check is immune to import
   staleness.
-- **Licensing/hygiene**: `src/nature/License.txt` is CC0 1.0 in-tree;
+- **Licensing/hygiene**: [nature license](../../tools/art/src/nature/License.txt) is CC0 1.0 in-tree;
   PROVENANCE lists all used blends incl. the Rock_2 triple-use;
-  `tools/art/src/.gdignore` covers nature/; `tools/art/render/` gitignored +
+  `tools/art/src/.gdignore` covers nature/; the generated render directory under `tools/art/` gitignored +
   `.gdignore`; `tools/*` export-excluded → no PCK leak.
 - **Evidence**: `docs/reviews/s102-world.png` shows the new meshes in-game
   (also proves the .ctex reimport ran); 7/7 x4 previews inspected — correct

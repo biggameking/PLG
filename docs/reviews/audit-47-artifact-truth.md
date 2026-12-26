@@ -12,7 +12,7 @@ exported binary had ever been launched. This stage rebuilt and booted them.
   configuration-error list (no diagnostic text). Both disabled — also the
   right call for pixel art (compressed variants are wasted bytes).
   Web zip: 16M → 12M.
-- **Blender-importer noise on every export scan** — `.blend/.fbx/.obj`
+- **Blender-importer noise on every export scan** — `.blend`, `.fbx`, and `.obj`
   sources in `tools/art/src/` are pipeline inputs, not game resources, but
   Godot scanned them anyway. `tools/art/src/.gdignore` ends it; Python rig
   pipeline is unaffected (it never loads through Godot).

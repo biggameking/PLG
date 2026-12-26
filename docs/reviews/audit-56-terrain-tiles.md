@@ -39,8 +39,8 @@ set out to avoid.
   (`--tiles-legacy`, gen_assets.py:1316) write `assets/tiles.png`/`.json`;
   only gated `decor()` (`--decor-legacy`, :1322) writes `assets/decor/*`;
   `import gen_assets` is side-effect-free (all writes under `__main__`).
-- Artifact hygiene: `tools/art/render/` + `__pycache__` gitignored,
-  `render/.gdignore` present; `git status` shows only the intended files.
+- Artifact hygiene: the generated render directory under `tools/art/` + `__pycache__` gitignored,
+  the local render directory’s `.gdignore` present; `git status` shows only the intended files.
 - Licensing: fully procedural (cones/icospheres/tori/cubes + CLOUDS
   texture) — no external assets; PROVENANCE updated.
 - Blank-render guard present (post_tile.py:29-30, <50 opaque px bails).

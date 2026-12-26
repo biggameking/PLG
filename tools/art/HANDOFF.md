@@ -108,7 +108,7 @@ subdivide/displace/bone-parented shell）就是正确方向。对所有物种：
   rig_auto.ACCESSORY 表（10 种），mesh 路由走 cfg `accessory` 字段→
   `add_accessory()`；两者都保证身份标志不落。
 - `gen_assets.py` 的 kin 写盘已门控 `--kin-legacy`——不要恢复默认。
-- `tools/art/render/` 已 gitignore；`farm_animals.zip` 已删（保留解压包
+- `tools/art/` 下的渲染输出目录 `render` 已 gitignore；`farm_animals.zip` 已删（保留解压包
   + License.txt）。
 
 ## 硬约束
@@ -188,7 +188,7 @@ subdivide/displace/bone-parented shell）就是正确方向。对所有物种：
 ## S106b 联机证据管线 + net.gd 修复
 
 - `tools/shot_net_host.gd` / `shot_net_join.gd`：窗口化双进程联机截图。
-  host 写 `tools/net_host_state.txt`（seed+day）→ join 读到才连 →
+  host 写 `tools/` 下临时生成的 `net_host_state.txt`（seed+day）→ join 读到才连 →
   等 `ghosts.has(1) AND world.seed == host_seed`（不是只看 ghost——seed
   不匹配的连接是假同步）→ guest 走到**可走格**（阻挡格会被 host 反作弊
   gate 正确拒绝）→ 双端截图 + 打印 ghost/player 屏幕坐标差做硬证据。
