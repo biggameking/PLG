@@ -9,7 +9,9 @@ VER="$(grep -o 'application/product_version="[^"]*"' export_presets.cfg | head -
 VER="${VER:-$(grep -o 'version/name="[^"]*"' export_presets.cfg | head -1 | cut -d'"' -f2 || true)}"
 VER="${VER:-0.0.0}"
 WHAT="${1:-all}"
-mkdir -p dist
+# Never import a previous platform's splash icons into the next PCK.
+mkdir -p dist export
+touch dist/.gdignore export/.gdignore
 git rev-parse --short HEAD > dist/build.txt # ties shipped bytes to a commit
 
 pack_windows() {
@@ -78,6 +80,12 @@ case "$WHAT" in
 	all) pack_windows; pack_web; pack_android_debug ;;
 	*) echo "usage: $0 [windows|web|android|android-release|all]" >&2; exit 2 ;;
 esac
-(cd dist && shasum -a 256 kinbound-*.zip kinbound-*.apk 2>/dev/null > SHA256SUMS)
+(
+	cd dist
+	shopt -s nullglob
+	artifacts=(kinbound-*.zip kinbound-*.apk)
+	(( ${#artifacts[@]} > 0 )) || exit 1
+	shasum -a 256 "${artifacts[@]}" > SHA256SUMS
+)
 cat dist/SHA256SUMS
 ls -lh dist/
