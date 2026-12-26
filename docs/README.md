@@ -1,6 +1,13 @@
 # Kinbound · 项目文档
 
-**辅助战役已走通五塔、EX、14 种子嗣、协约与升星。Web 已验证新游戏、保存和刷新续玩。** 真人首局、普通进度耗时及 Windows 与 Android 实机仍待验证。先读 [PRD](game/00_governance/game-concept-brief.md) 和[当前交接](handoff/LATEST.md)。
+**辅助战役已走通五塔、EX、14 种子嗣、协约与升星（70/70）。Web 已验证视口铺满、新游戏、保存与刷新续玩（`ea61efa`），PRD/商店稿/首局研究已对齐证据（`d928063`）。** 真人首局、普通进度耗时及 Windows 与 Android 实机仍待验证。
+
+## 60 秒冷启动阅读顺序
+
+1. [项目真相](../devrules/memory/project-truth.md)（L0 唯一真相快照与约束）
+2. [当前交接](handoff/LATEST.md)（L3 分支状态、Real Matrix 与下一项原子工作）
+3. [PRD 现状重建版](game/00_governance/game-concept-brief.md)（L1 玩家承诺、范围与非目标）
+4. [开发与市场路线图](execution-plan/roadmap.md)（L3 P0–P2 阶段与验收门槛）
 
 ## Surface Status
 
@@ -26,6 +33,8 @@ terms: bash tools/check_ip.sh
 ## Continuity
 
 ```doctor-continuity
-truth | docs/game/00_governance/game-concept-brief.md
+truth | devrules/memory/project-truth.md
+intent | docs/game/00_governance/game-concept-brief.md
+plan | docs/execution-plan/roadmap.md
 handoff | docs/handoff/LATEST.md
 ```
