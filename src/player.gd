@@ -72,7 +72,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		# touch taps emulate LMB — but ONLY taps that land on a virtual control
 		# are eaten; a real mouse still strikes anywhere else on the screen
 		if aiming:
-			throw_sphere()
+			throw_sphere(false, event.position)
 		else:
 			melee()
 	if event.is_action_pressed("pad_strike") and game.panel == "":
@@ -169,14 +169,8 @@ func launch_sphere(wd: Dictionary) -> void:
 	game.add_item(sid, -1)
 	game.sphere_fly(sid, best)
 
-func throw_sphere(use_facing := false) -> void:
-	var tiers := game.sphere_tiers()
-	if tiers.is_empty():
-		game.log_msg(tr("No orbs! Craft kin_orb at a workbench."))
-		aiming = false
-		return
-	sphere_sel = clampi(sphere_sel, 0, tiers.size() - 1)
-	var sid: String = tiers[sphere_sel]
+# Cursor positions are viewport coordinates, including on emulated mouse taps.
+func orb_target(use_facing: bool, cursor: Vector2) -> Kin:
 	var best: Kin = null
 	if use_facing:
 		# pad aim: the kin nearest the facing line inside ~5 tiles
@@ -193,8 +187,8 @@ func throw_sphere(use_facing := false) -> void:
 				bd2 = dot
 				best = p
 	else:
-		var tw := Iso.from_screen(get_global_mouse_position().x,
-			get_global_mouse_position().y, elev())
+		var point := get_canvas_transform().affine_inverse() * cursor
+		var tw := Iso.from_screen(point.x, point.y, elev())
 		var bd := 1.6
 		for p in game.pals:
 			if p.mode != "wild" or p.hp <= 0:
@@ -203,7 +197,19 @@ func throw_sphere(use_facing := false) -> void:
 			if d < bd and pos.distance_to(p.pos) <= 9.0: # a throw is a throw —
 				bd = d                             # click-sniping across the
 				best = p                           # map was never an arm (audit-43)
+	return best
+
+func throw_sphere(use_facing := false, cursor := Vector2.INF) -> void:
+	var tiers := game.sphere_tiers()
+	if tiers.is_empty():
+		game.log_msg(tr("No orbs! Craft kin_orb at a workbench."))
+		aiming = false
+		return
+	sphere_sel = clampi(sphere_sel, 0, tiers.size() - 1)
+	var sid: String = tiers[sphere_sel]
+	var best := orb_target(use_facing, get_viewport().get_mouse_position() if cursor == Vector2.INF else cursor)
 	if not best:
+		game.log_msg(tr("No target — move closer and aim again"))
 		return
 	game.add_item(sid, -1)
 	game.sphere_fly(sid, best)

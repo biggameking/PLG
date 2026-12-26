@@ -259,8 +259,10 @@ func _init() -> void:
 	# and the summoned heir must stay inside the catch system's own gate:
 	# alpha legend = the den-heir rule, never a backdoor around cap_power
 	var as_dummy := {"species_id": Game.LEGENDARY_DEN[0], "alpha": true}
+	var rules := Game.new()
 	gate("ascendant passes the same ownable gate as den heirs",
-		Game.new().ownable(as_dummy["species_id"]), "sid=%s" % as_dummy["species_id"])
+		rules.ownable(as_dummy["species_id"]), "sid=%s" % as_dummy["species_id"])
+	rules.free()
 
 	# ================= G. MISSION CHAIN COHERENCE =================
 	# every mission key must be checkable — an unreachable mission is a dead

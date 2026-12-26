@@ -249,7 +249,6 @@ func run() -> void:
 	game._process(0.016)
 	check("dead-mark orb reaped", game.spheres_flying.is_empty(),
 		"still flying=%d" % game.spheres_flying.size())
-	game.pals.erase(dpm)
 	game.spheres_flying.clear()
 	game.pals.erase(lp)
 	# a lucky catch shelves the kin — pull its roster entries before freeing
@@ -639,7 +638,7 @@ func run() -> void:
 		if tg != "" and not tech_ids.has(tg) and tg not in game.unlocked:
 			bad_gate.append(rec["id"])
 	check("every recipe gate names a real tech node", bad_gate.is_empty(),
-		"bad=%s" % bad_gate)
+		"bad=%s" % [bad_gate])
 	# audit-47: project.godot must parse whole — an inline '#' comment once
 	# swallowed the [rendering] header and deadened every setting in it
 	var pcf := ConfigFile.new()
@@ -647,7 +646,7 @@ func run() -> void:
 	var psecs: Array = pcf.get_sections()
 	var needed := ["application", "display", "rendering", "input"] # empty sections (intl.) don't list
 	check("every project.godot section parses", needed.all(func(s): return s in psecs),
-		"missing=%s" % needed.filter(func(s): return s not in psecs))
+		"missing=%s" % [needed.filter(func(s): return s not in psecs)])
 	check("etc2 flag reads true", ProjectSettings.get_setting(
 		"rendering/textures/vram_compression/import_etc2_astc") == true,
 		"android export needs it (audit-47)")

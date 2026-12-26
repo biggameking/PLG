@@ -953,7 +953,6 @@ You're starving — eat berries or cooked food (dpad-up opens the bag),You're st
 "A boss stirs again at its den","A boss stirs again at its den","有首领又在旧巢骚动"
 "LUCKY ","LUCKY ","走运 "
 " and a lumenite shard"," and a lumenite shard","，还有一块流明石"
-"clink!","clink!","铛！"
 "%s can't see a line to that mark","%s can't see a line to that mark","%s 看不到那道标记"
 "Iron Pact squad","Iron Pact squad","铁誓团小队"
 "%s pack","%s pack","%s群"
@@ -1015,3 +1014,5 @@ ASCENDANT FELLED,ASCENDANT FELLED,升星者陨落
 ASCENDANT FELLED — the altar's bounty spills out,ASCENDANT FELLED — the altar's bounty spills out,升星者陨落——祭坛的赏金倾泻而出
 An Ascension Altar will answer sigils and orbs — call heirs brighter than any den's.,An Ascension Altar will answer sigils and orbs — call heirs brighter than any den's.,升星祭坛会回应符印与传说球——召唤比巢穴更耀眼的子嗣
 The altar takes your offering — an heir brighter than any den's walks the island,The altar takes your offering — an heir brighter than any den's walks the island,祭坛收下了你的供奉——比巢穴更耀眼的子嗣已在岛上行走
+No target — move closer and aim again,No target — move closer and aim again,没有瞄准目标，靠近后再试
+Blocked! Try level ground,Blocked! Try level ground,被挡住了！换到平地再投

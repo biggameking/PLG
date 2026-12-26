@@ -1949,7 +1949,8 @@ func tick_spheres(dt: float) -> void:
 			if is_instance_valid(sp["node"]):
 				sp["node"].queue_free()
 			spheres_flying.erase(sp)
-			floater(cur, tr("clink!"), "#cfd6dd")
+			sp["result"] = "blocked"
+			floater(cur, tr("Blocked! Try level ground"), "#cfd6dd")
 			continue # the wall caught it — no roll, no refund (it left your hand)
 		var pp := Iso.to_screen(cur.x, cur.y, world.elev_at(int(cur.x), int(cur.y)))
 		if is_instance_valid(sp["node"]):
@@ -2144,9 +2145,11 @@ func resolve_sphere(sp) -> void:
 			sign(player.pos.x - target.pos.x) == -target.dir, player.capture_level)
 		return
 	if target.boss:
+		sp["result"] = "immune"
 		floater(target.pos, tr("IMMUNE"), "#e8452f")
 		return
 	if not catchable(target):
+		sp["result"] = "immune"
 		floater(target.pos, tr("IMMUNE"), "#e8452f")
 		return
 	var behind: bool = sign(player.pos.x - target.pos.x) == -target.dir # behind = player opposite the facing side
@@ -2154,12 +2157,15 @@ func resolve_sphere(sp) -> void:
 	var cap_pow: float = cap_power_of(target)
 	var chance: float = minf(0.97, Combat.catch_chance(hp_frac, cap_pow,
 		ItemData.ITEMS[sp["sid"]].get("spherePower", 26), target.any_status(), behind, player.capture_level))
+	sp["chance"] = chance
 	if randf() < chance:
 		if party.size() >= party_cap() and box.size() >= MAX_BOX: # backstop: an over-stuffed box is real memory
+			sp["result"] = "full"
 			floater(target.pos, tr("BOX FULL"), "#e8963c")
 			log_msg(tr("Kinbox is full (%d) - can't store %s") % [MAX_BOX, tr(str(target.spec["name"]))])
 			target.aggro = -1
 			return
+		sp["result"] = "caught"
 		floater(target.pos, tr("★ CAUGHT!"), "#4dd0e1")
 		sfx_play("catch")
 		rumble(0.2, 0.7, 0.3) # a catch lands in the hand, not just the log
@@ -2201,6 +2207,7 @@ func resolve_sphere(sp) -> void:
 			else:
 				target.queue_free() # every store capped — dies clean, no unbound kin
 	else:
+		sp["result"] = "escaped"
 		floater(target.pos, tr("…broke free"), "#e8963c")
 		sfx_play("fail")
 		log_msg(tr("%s broke free (%d%%)") % [tr(str(target.spec["name"])), int(chance * 100)])

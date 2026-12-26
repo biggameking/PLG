@@ -608,7 +608,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_eat_input() # a panel-closing act must not fall through to melee
 				return
 		if game.panel == "build" and build_sel >= 0 and _build_tap_ok(event.position):
-			place_ghost() # the ✕ tap arrives as a mouse event first — never plant under it
+			place_ghost(event.position) # the ✕ tap arrives as a mouse event first — never plant under it
 			_eat_input()
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT and game.panel == "build":
 		build_sel = -1
@@ -1119,10 +1119,9 @@ func interact() -> void:
 				return
 	game.log_msg(tr("Nothing to interact with"))
 
-func mouse_tile() -> Vector2:
-	var m := get_global_mouse_position()
-	var c: Camera2D = get_viewport().get_camera_2d()
-	var w := (m - get_viewport_rect().size / 2) / c.zoom.x + c.global_position
+func mouse_tile(cursor := Vector2.INF) -> Vector2:
+	var screen := get_viewport().get_mouse_position() if cursor == Vector2.INF else cursor
+	var w: Vector2 = game.player.get_canvas_transform().affine_inverse() * screen
 	return Iso.from_screen(w.x, w.y, game.player.elev())
 
 func _build_tap_ok(p: Vector2) -> bool:
@@ -1133,8 +1132,8 @@ func _build_tap_ok(p: Vector2) -> bool:
 	var lay0 := touch_layout(get_viewport_rect().size)
 	return p.distance_to(lay0["btns"]["menu"]) > btn_r("menu")
 
-func place_ghost() -> void:
-	var tw := mouse_tile()
+func place_ghost(cursor := Vector2.INF) -> void:
+	var tw := mouse_tile(cursor)
 	var bl := game.buildable_list()
 	if build_sel >= bl.size(): # list shrank since the bar was drawn
 		build_sel = maxi(0, bl.size() - 1)
@@ -1222,39 +1221,15 @@ func _draw() -> void:
 		var tiers2 := game.sphere_tiers()
 		if not tiers2.is_empty():
 			var sid2: String = tiers2[clampi(pl.sphere_sel, 0, tiers2.size() - 1)]
-			var bp2: Kin = null
-			if game.touch_ui: # no hover under a thumb — preview the facing-line target
-				var bd2t := 0.6 # mirror throw_sphere's pick: best dot, d in [0.4, 5]
-				var fv := pl.facing.normalized() if pl.facing.length() > 0.01 else Vector2.RIGHT
-				for q in game.pals:
-					if q.mode != "wild" or q.hp <= 0:
-						continue
-					var dq := q.pos.distance_to(pl.pos)
-					if dq > 5.0 or dq < 0.4:
-						continue
-					var dt2: float = (q.pos - pl.pos).normalized().dot(fv)
-					if dt2 > bd2t:
-						bd2t = dt2
-						bp2 = q
-			else:
-				var mp2 := get_global_mouse_position()
-				var tw2: Vector2 = Iso.from_screen(mp2.x, mp2.y, pl.elev())
-				var bd2 := 1.6
-				for q in game.pals:
-					if q.mode != "wild" or q.hp <= 0:
-						continue
-					var dd := q.pos.distance_to(tw2)
-					if dd < bd2:
-						bd2 = dd
-						bp2 = q
+			var bp2: Kin = pl.orb_target(game.touch_ui or game.using_pad, get_viewport().get_mouse_position())
 			if bp2:
-				if bp2.boss:
+				if bp2.boss or not game.catchable(bp2):
 					wtext(Vector2(12, 112), tr("✦ %s Lv%d — a legend: orbs bounce off") % [tr(str(bp2.spec["name"])), bp2.level],
 						Ink.GOLD)
 				else:
 					var cap_pow2: float = game.cap_power_of(bp2)
 					var ch := minf(0.97, Combat.catch_chance(maxf(0.0, bp2.hp) / bp2.max_hp, cap_pow2,
-						ItemData.ITEMS[sid2].get("spherePower", 26), bp2.any_status(), false, pl.capture_level))
+						ItemData.ITEMS[sid2].get("spherePower", 26), bp2.any_status(), sign(pl.pos.x - bp2.pos.x) == -bp2.dir, pl.capture_level))
 					var col := Ink.GREEN if ch >= 0.5 else (Ink.ORANGE if ch >= 0.2 else Ink.RED)
 					wtext(Vector2(12, 112), tr("Catch %s Lv%d: %d%%") % [tr(str(bp2.spec["name"])), bp2.level, int(ch * 100)], col)
 	Ink.tag(self, Rect2(r.x - 140, 10, 128, 20))

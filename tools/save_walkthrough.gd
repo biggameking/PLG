@@ -20,7 +20,10 @@ func _gate(name: String, cond: bool, info := "") -> void:
 		fails += 1
 
 func _shot(name: String) -> void:
-	await process_frame
+	await process_frame # let UI rows reflect the last input even without a framebuffer
+	if DisplayServer.get_name() == "headless":
+		print("shot %s skipped — no framebuffer" % name)
+		return
 	var img: Image = root.get_texture().get_image()
 	img.save_png("/tmp/plg-save-%s.png" % name)
 	print("shot %s" % name)

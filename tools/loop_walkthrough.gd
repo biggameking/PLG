@@ -20,7 +20,10 @@ func _gate(name: String, cond: bool, info := "") -> void:
 		fails += 1
 
 func _shot(name: String) -> void:
-	await process_frame
+	await process_frame # let UI rows reflect the last input even without a framebuffer
+	if DisplayServer.get_name() == "headless":
+		print("shot %s skipped — no framebuffer" % name)
+		return
 	var img: Image = root.get_texture().get_image()
 	img.save_png("/tmp/plg-loop-%s.png" % name)
 	print("shot %s" % name)
@@ -289,7 +292,7 @@ func _boot() -> void:
 	var bed: Vector2i = _open_cell(game.player.pos, 2, 1)
 	_gate("open 2x1 found", bed.x >= 0)
 	if bed.x >= 0:
-		var gp2 := _world_px(Vector2(bed.x + 1.0, bed.y + 0.5))
+		var gp2 := _world_px(Vector2(bed.x + 0.5, bed.y + 0.5))
 		await _click(gp2.x, gp2.y)
 		for i in 8:
 			await process_frame
