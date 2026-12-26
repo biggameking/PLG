@@ -2667,6 +2667,12 @@ func net_live() -> bool:
 # true; most retire permanently once their action happened (or after `once`
 # seconds of cumulative display). Max 3 on screen.
 var HINTS := [
+	{"id": "crew", "once": 24.0,
+	 "text": "Kinbox → BASE: pair a lumbering kin with a Logging Site.",
+	 "cond": func(g): return g.mission_idx >= 2 and g.mission_idx <= 4 and g.kinbox_pos.x >= 0 and (g.net == null or not g.net.is_client())},
+	{"id": "spire", "once": 24.0,
+	 "text": "Map → Pact spire. Dodge the slam. Win a trial sigil.",
+	 "cond": func(g): return g.mission_idx >= 9 and g.spires_done.is_empty() and (g.net == null or not g.net.is_client())},
 	{"id": "orb", "once": 20.0,
 	 "text": "Q aims — weaken a wild kin first, then throw (low HP catches easier)",
 	 "touch": "AIM + ATK throws — weaken it first",
@@ -2687,12 +2693,6 @@ var HINTS := [
 	 "touch": "BLD builds — your kinbox wants 4 lumenite + 6 wood + 6 stone",
 	 "pad": "Back builds — your kinbox wants 4 lumenite + 6 wood + 6 stone",
 	 "cond": func(g): return g.kinbox_pos.x < 0},
-	{"id": "crew", "once": 24.0,
-	 "text": "Kinbox → BASE shows each job. Pair a lumbering kin with a Logging Site. Check the site for wood.",
-	 "cond": func(g): return g.mission_idx >= 2 and g.mission_idx <= 4 and g.kinbox_pos.x >= 0 and (g.net == null or not g.net.is_client())},
-	{"id": "spire", "once": 24.0,
-	 "text": "Find a Pact spire on the map. Dodge the slam and defeat its guard for a trial sigil.",
-	 "cond": func(g): return g.mission_idx >= 9 and g.spires_done.is_empty() and (g.net == null or not g.net.is_client())},
 	{"id": "guide", "once": 12.0,
 	 "text": "N opens the field guide — every verb lives there",
 	 "touch": "≡ → GUIDE — every verb lives there",

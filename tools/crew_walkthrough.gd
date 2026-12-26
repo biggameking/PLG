@@ -49,8 +49,12 @@ func _run() -> void:
 	check("one first-delivery message", g.messages.filter(func(line): return "helped stock" in line).size() == 1)
 	g.panel = "kinbox"
 	g.mission_idx = 3
+	g.catch_counts[worker.species_id] = 3
 	for lang in ["en", "zh"]:
 		TranslationServer.set_locale(lang)
+		for mission in g.MISSIONS:
+			var lines: Array = g.hud._wrap_font(tr("★ %s") % tr(mission["text"]), 198.0, 12, 3)
+			check("%s mission fits %s" % [lang, mission["text"]], not str(lines.back()).ends_with("…"))
 		var report: String = g.hud.work_report(worker)
 		print("receipt ", report, " px=", g.hud.font.get_string_size(report, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x)
 		check("localized receipt " + lang, ("木材" if lang == "zh" else "Wood") in report)

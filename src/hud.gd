@@ -242,7 +242,7 @@ var _mouse_finger := false # LMB-through-touch active (desktop forced touch_ui)
 var _memo_boss: Kin = null
 var _memo_den := ""
 var _memo_raid_txt := ""
-var _memo_mission_txt := ""
+var _memo_mission_lines := []
 var _memo_hints: Array = []
 
 var nav_hold := 0.0 # menu hold-to-repeat clock — edge press moves once, hold marches
@@ -1261,12 +1261,10 @@ func _draw() -> void:
 		_memo_raid_txt = ""
 		if game.raid_t < 30.0:
 			_memo_raid_txt = tr("RAID IN %ds") % int(ceilf(game.raid_t))
-		_memo_mission_txt = ""
+		_memo_mission_lines.clear()
 		if game.mission_idx < game.MISSIONS.size():
 			var mt: String = tr("★ %s") % tr(str(game.MISSIONS[game.mission_idx]["text"]))
-			while mt.length() > 4 and font.get_string_size(mt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x > 202.0:
-				mt = mt.left(mt.length() - 2) # same column contract as the hints below
-			_memo_mission_txt = mt
+			_memo_mission_lines = _wrap_font(mt, 198.0, 12, 3)
 		_memo_hints.clear()
 		var hkey: String = "touch" if game.touch_ui else ("pad" if game.using_pad else "")
 		for h in game.active_hints():
@@ -1295,11 +1293,14 @@ func _draw() -> void:
 			tr("%s %s Lv%d%s") % [tr("BOSS") if boss.boss else "α", tr(str(boss.spec["name"])), boss.level,
 				tr(" ☠%dg") % boss.bounty if boss.bounty > 0 else ""],
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Ink.PAPER)
-	if _memo_mission_txt != "": # the island guide rope
-		Ink.tag(self, Rect2(r.x - 220, 32, 208, 18))
-		draw_string(font, Vector2(r.x - 214, 45), _memo_mission_txt,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Ink.GOLD)
 	var hy := 62.0
+	if not _memo_mission_lines.is_empty():
+		var extra := 16 * (_memo_mission_lines.size() - 1)
+		Ink.tag(self, Rect2(r.x - 220, 32, 208, 18 + extra))
+		for row in _memo_mission_lines.size():
+			draw_string(font, Vector2(r.x - 214, 45 + row * 16), _memo_mission_lines[row],
+				HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Ink.GOLD)
+		hy += extra
 	for htxt in _memo_hints: # contextual nudges — retire themselves
 		Ink.tag(self, Rect2(r.x - 216, hy - 11, 208, 15))
 		draw_string(font, Vector2(r.x - 212, hy), htxt,
