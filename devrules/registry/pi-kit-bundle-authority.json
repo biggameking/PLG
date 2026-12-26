@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "bundleId": "pi-kit",
+  "bundleKind": "host-kit",
+  "repository": "biggameking/LinuxInitKit",
+  "accountRef": "github:biggameking",
+  "visibility": "private",
+  "enforcement": "required",
+  "host": "pi",
+  "manifestPath": "Linux/agent/pi-extensions/modules.manifest.json",
+  "defaultSourceRelative": "GithubDev/LinuxInitKit",
+  "installerRelative": "Linux/agent/pi-kit-core/install.mjs",
+  "sessionKitUpstream": {
+    "authority": "LinuxInitKit",
+    "direction": "kit-owned",
+    "mirrorEditable": true,
+    "previousUpstream": "hooks/session-kit",
+    "movedAt": "2026-10-27",
+    "rule": "Session-kit is host customization: it defines how a Pi session presents and enforces work-system semantics (slash commands, session banners, settlement and close gates), not what the work system requires. The group therefore lives in the Pi host kit and devrules consumes it. The earlier devrules-first layout left two copies and, worse, made the group's updates unreachable for any device whose settings.json mounted an external session-kit, because the installer correctly refuses a second copy.",
+    "consumerContract": {
+      "envVar": "DEVRULES_SESSION_KIT_DIR",
+      "fallback": "Without an explicit override, resolvePiSessionKit checks extensions/pi-kit/modules, extensions/pi-kit/session-kit, then pi-kit/update-source/Linux/agent/session-kit under the Pi agent directory.",
+      "requiredSubdirectories": [
+        "session-titles",
+        "devrules-resume"
+      ],
+      "turnGuard": "inlined single-file variant lives in the kit; the devrules copy imported scripts/devrules-lib/guard/turn-guard.mjs"
+    },
+    "coreProjection": {
+      "authority": "devrules",
+      "direction": "upstream-to-mirror",
+      "mirrorEditable": false,
+      "canonicalPath": "hooks/delivery-guard-core.mjs",
+      "projectionPath": "Linux/agent/session-kit/delivery-guard-core.mjs",
+      "rule": "The Pi adapter remains kit-owned, but host-neutral delivery-debt semantics are canonical in devrules. The kit copy is a byte-exact read-only projection verified by check-delivery-guard-core-sync.mjs; do not edit it in LinuxInitKit."
+    }
+  },
+  "companionBundles": [
+    {
+      "bundleId": "agy-kit",
+      "repository": "biggameking/LinuxInitKit",
+      "manifestPath": "Linux/agent/agy-kit/kit.lock.json",
+      "installerRelative": "Linux/agent/agy-kit/bin/agy-kit.mjs",
+      "host": "agy"
+    },
+    {
+      "bundleId": "devin-kit",
+      "repository": "biggameking/LinuxInitKit",
+      "manifestPath": "Linux/agent/devin-kit/kit.lock.json",
+      "installerRelative": "Linux/agent/devin-kit/bin/devin-kit.mjs",
+      "host": "devin"
+    },
+    {
+      "bundleId": "cursor-kit",
+      "repository": "biggameking/LinuxInitKit",
+      "manifestPath": "Linux/agent/cursor-kit/kit.lock.json",
+      "installerRelative": "Linux/agent/cursor-kit/bin/cursor-kit.mjs",
+      "host": "cursor"
+    },
+    {
+      "bundleId": "codex-kit",
+      "repository": "biggameking/LinuxInitKit",
+      "manifestPath": "Linux/agent/codex-kit/kit.lock.json",
+      "installerRelative": "Linux/agent/codex-kit/bin/codex-kit.mjs",
+      "host": "codex"
+    },
+    {
+      "bundleId": "claude-kit",
+      "repository": "biggameking/LinuxInitKit",
+      "manifestPath": "Linux/agent/claude-kit/kit.lock.json",
+      "installerRelative": "Linux/agent/claude-kit/bin/claude-kit.mjs",
+      "host": "claude-code"
+    },
+    {
+      "bundleId": "droid-kit",
+      "repository": "biggameking/LinuxInitKit",
+      "manifestPath": "Linux/agent/droid-kit/kit.lock.json",
+      "installerRelative": "Linux/agent/droid-kit/bin/droid-kit.mjs",
+      "host": "droid"
+    },
+    {
+      "bundleId": "opencode-kit",
+      "repository": "biggameking/LinuxInitKit",
+      "manifestPath": "Linux/agent/opencode-kit/kit.lock.json",
+      "installerRelative": "Linux/agent/opencode-kit/bin/opencode-kit.mjs",
+      "host": "opencode"
+    }
+  ],
+  "upstreamVerification": {
+    "description": "Runs in the bundle checkout before a device fast-forwards to a new upstream commit.",
+    "commands": [
+      [
+        "node",
+        "Linux/agent/pi-kit-core/check-module-manifest.mjs"
+      ],
+      [
+        "node",
+        "Linux/agent/pi-kit-core/check-doc-commands.mjs"
+      ],
+      [
+        "node",
+        "Linux/agent/pi-kit-core/kit-scope-selftest.mjs"
+      ],
+      [
+        "node",
+        "Linux/agent/pi-kit-core/install-selftest.mjs"
+      ],
+      [
+        "node",
+        "Linux/agent/pi-kit-core/check-session-kit-sync.mjs"
+      ],
+      [
+        "node",
+        "Linux/agent/pi-kit-core/check-delivery-guard-core-sync.mjs"
+      ]
+    ],
+    "timeoutMs": 180000
+  },
+  "description": "Pi host-customization bundle maintained outside this repository. It owns the Pi surfaces and their session semantics: session-kit (session-titles / session-tasks / devrules-resume / turn-guard / delivery-guard) lives here as the single writable copy since 2026-10-27, because those modules define how a Pi session presents and enforces work-system semantics rather than what the work system requires. devrules keeps the rules and consumes the group's pure logic through DEVRULES_SESSION_KIT_DIR. jax-skills is the parallel pattern for maintained Skills. Host-neutral delivery-guard semantics are an exception inversion: devrules owns the canonical core and the kit carries a byte-exact read-only projection for self-contained installation."
+}

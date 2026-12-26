@@ -1,5 +1,33 @@
 # PLG — Dev Rules
 
+
+<!-- DEVRULES:ENTRY-START -->
+## devrules Priority Context
+
+If `devrules/always-readme.md` exists on this device, read it before applying the project-specific guidance below. When the device-local devrules instance is absent, continue with this repository's tracked guidance; do not fetch a private template or block ordinary open-source work. A device owner may initialize devrules separately.
+
+When installed, devrules is the authoritative shared engineering context. This entry file is an Agent adapter and may add only repository- or tool-specific instructions. The managed block may be updated by `devrules/scripts/devrules.mjs`; preserve the surrounding official Agent entry content.
+
+<!-- DEVRULES:ROUTING-START -->
+## devrules Routing Card (generated)
+
+Generated from `devrules/routing/root.json`; do not edit by hand.
+Project projection: `game` (6/16 domains, mode=elastic; safety floor active; project-local routes preserved).
+Runtime hooks route automatically. Without a hook receipt, open only the matched domain card below (skip unrelated manifests/flat hooks):
+Select fitting leaves and record with `devrules routing query --repo <repo> --prompt "<task>" --select <leaf-id> --json`. If a card is absent in this checkout or the CLI is unavailable, use the matched domain's `manifest` from `devrules/routing/root.json`.
+If a listed leaf card is absent in this checkout or the CLI is unavailable, use the matched domain's `manifest` from `devrules/routing/root.json`.
+
+- core-engineering -> devrules/routing/cards/core-engineering.md: Engineering, diagnosis and Git safety.
+- security -> devrules/routing/cards/security.md: Security reviews, threat modeling, bounded adversarial simula…
+- long-horizon-coordination -> devrules/routing/cards/long-horizon-coordination.md: Cross-domain goal continuity, delegated project judgment, bou…
+- product-design -> devrules/routing/cards/product-design.md: Product architecture, lifecycle, truth, user-facing surfaces…
+- operations-release -> devrules/routing/cards/operations-release.md: Narrow destructive, financial, and device safety gates plus d…
+- game-development -> devrules/routing/cards/game-development.md: Game production, Godot architecture, balance, playtests, save…
+
+Always: for executable changes read `devrules/workflows/code-change.md` and use the closest sufficient proof; run `node devrules/scripts/code-health.mjs audit --repo .` only when the repository declares it as a gate or touched files show health pressure.
+<!-- DEVRULES:ROUTING-END -->
+<!-- DEVRULES:ENTRY-END -->
+
 Godot 4.7.2, GDScript, headless-verified. Run the smoke suite before committing:
 
 ```
