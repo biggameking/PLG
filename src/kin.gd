@@ -39,6 +39,10 @@ var target := Vector2.ZERO
 var atk_cd := 0.0
 var spec: Dictionary = {}
 var job_site = null
+# One receipt per deployment. Store raw IDs so a language switch updates the row.
+var last_output := ""
+var last_destination := ""
+var last_quantity := 0
 var sex := "M"
 var alpha := false
 var fav := false            # heart-locked: butcher/sell/condense all skip it
@@ -819,6 +823,7 @@ func haul_ai(dt: float) -> void:
 			if not game.chest_can_take(st, carry["id"]):
 				return # filled up since it was picked — retarget next frame instead of over-stacking
 			st["store"][carry["id"]] = st["store"].get(carry["id"], 0) + carry["n"]
+			game.record_delivery(self, st["id"], carry["id"], carry["n"])
 			carry = null
 		return
 	# between rescans just keep walking the last leg — targets outlive 0.4s easily

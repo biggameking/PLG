@@ -2687,6 +2687,12 @@ var HINTS := [
 	 "touch": "BLD builds — your kinbox wants 4 lumenite + 6 wood + 6 stone",
 	 "pad": "Back builds — your kinbox wants 4 lumenite + 6 wood + 6 stone",
 	 "cond": func(g): return g.kinbox_pos.x < 0},
+	{"id": "crew", "once": 24.0,
+	 "text": "Kinbox → BASE shows each job. Pair a lumbering kin with a Logging Site. Check the site for wood.",
+	 "cond": func(g): return g.mission_idx >= 2 and g.mission_idx <= 4 and g.kinbox_pos.x >= 0 and (g.net == null or not g.net.is_client())},
+	{"id": "spire", "once": 24.0,
+	 "text": "Find a Pact spire on the map. Dodge the slam and defeat its guard for a trial sigil.",
+	 "cond": func(g): return g.mission_idx >= 9 and g.spires_done.is_empty() and (g.net == null or not g.net.is_client())},
 	{"id": "guide", "once": 12.0,
 	 "text": "N opens the field guide — every verb lives there",
 	 "touch": "≡ → GUIDE — every verb lives there",
@@ -3523,6 +3529,17 @@ func near_banner(at: Vector2) -> bool:
 			return true
 	return false
 
+# Called only after stock changes. A shared batch is one contribution per
+# active worker, never a second grant of goods or experience.
+func record_delivery(worker: Kin, destination: String, item: String, quantity: int) -> void:
+	var first := worker.last_output.is_empty()
+	worker.last_output = item
+	worker.last_destination = destination
+	worker.last_quantity = quantity
+	if first:
+		_deploy_note(worker, "%s helped stock %s: +%d %s", [worker.spec["name"],
+			StructureData.STRUCTURES[destination]["name"], quantity, ItemData.ITEMS.get(item, {}).get("name", item)])
+
 func tick_production(dt: float) -> void:
 	if net != null and net.is_client():
 		return # the shared base's timers tick on the host — struct_sync mirrors them
@@ -3632,7 +3649,8 @@ func tick_production(dt: float) -> void:
 		if prod.is_empty() or active.is_empty():
 			continue
 		var cons: Array = job.get("consumes", [])
-		if not cons.is_empty() and not consume_ready(cons):
+		st["waiting_input"] = not cons.is_empty() and not consume_ready(cons)
+		if st["waiting_input"]:
 			continue # starved for inputs — no free production
 		var work_sum := 0.0 # each worker contributes by its Artisan/etc passives; sick pals drag
 		var wtype: String = job.get("workType", "")
@@ -3679,6 +3697,8 @@ func tick_production(dt: float) -> void:
 				pal_gain_xp(w, 3)
 			for pr in prod: # goods pile up at the site; haulers move them
 				st["store"][pr[0]] = st["store"].get(pr[0], 0) + pr[1]
+			for worker in active:
+				record_delivery(worker, st["id"], prod[0][0], prod[0][1])
 			var t := ""
 			for pr in prod:
 				t += "+%d %s  " % [pr[1], tr(str(ItemData.ITEMS.get(pr[0], {}).get("name", pr[0])))]
@@ -4115,6 +4135,9 @@ func deploy_to_base(p: Kin) -> void:
 	if p not in pals:
 		pals.append(p)
 	p.mode = "base"
+	p.last_output = ""
+	p.last_destination = ""
+	p.last_quantity = 0
 	p.job_site = null
 	var db := nearest_kinbox(p.pos)
 	p.pos = nearest_free(db.x + 2.0, db.y + 2.5)
@@ -6961,6 +6984,8 @@ func record_spire(tag: String) -> void:
 	spires_done[tag] = true
 	var n := spires_done.size()
 	log_msg(tr("Pact spire broken! %d of %d") % [n, SPIRE_DEFS.size()])
+	if n == 1:
+		log_msg(tr("A keeper scratched three seals into the stone: crown, EX trial, every den heir."))
 	# the tower yields its dare: a broken spire is the gauntlet's first source —
 	# without this the sigil only ever paid inside its own reward loop
 	add_item("gauntlet_sigil", 1)

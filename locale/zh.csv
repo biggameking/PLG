@@ -823,7 +823,7 @@ v cycles the field kin's orders: auto / aggressive / passive,v cycles the field 
 %s x%d  +%dg,%s x%d  +%dg,%s x%d  +%d金
 %s x%d  <-  %s,%s x%d  <-  %s,%s x%d  ←  %s
 "%s%s  (%d,%d)  %dm","%s%s  (%d,%d)  %dm","%s%s  （%d,%d） %dm"
-%s%s %s Lv%d T%d %s%s,%s%s %s Lv%d T%d %s%s,%s%s %s Lv%d T%d %s%s
+%s%s %s Lv%d T%d%s,%s%s %s Lv%d T%d%s,%s%s %s Lv%d T%d%s
 %s%s×%d,%s%s×%d,%s%s×%d
 ?  ?????,?  ?????,？ ?????
 BASE (%d/%d) — click to recall,BASE (%d/%d) — click to recall,基地（%d/%d）——点击召回
@@ -1016,3 +1016,16 @@ An Ascension Altar will answer sigils and orbs — call heirs brighter than any 
 The altar takes your offering — an heir brighter than any den's walks the island,The altar takes your offering — an heir brighter than any den's walks the island,祭坛收下了你的供奉——比巢穴更耀眼的子嗣已在岛上行走
 No target — move closer and aim again,No target — move closer and aim again,没有瞄准目标，靠近后再试
 Blocked! Try level ground,Blocked! Try level ground,被挡住了！换到平地再投
+%s helped stock %s: +%d %s,%s helped stock %s: +%d %s,%s 参与入库 · %s 收到 %d 份%s
+Kinbox → BASE shows each job. Pair a lumbering kin with a Logging Site. Check the site for wood.,Kinbox → BASE shows each job. Pair a lumbering kin with a Logging Site. Check the site for wood.,兽箱的基地栏可查看分工。让擅长伐木的精灵留在伐木场附近，木材会先存进伐木场。
+Find a Pact spire on the map. Dodge the slam and defeat its guard for a trial sigil.,Find a Pact spire on the map. Dodge the slam and defeat its guard for a trial sigil.,在地图上找到契约塔。躲开重击，击败守卫获得试炼印记。
+"A keeper scratched three seals into the stone: crown, EX trial, every den heir.","A keeper scratched three seals into the stone: crown, EX trial, every den heir.",石头上刻着守岛人留下的三个印记：王冠、EX 试炼、所有巢穴的子嗣。
+Hungry · refill Feed Box,Hungry · refill Feed Box,饿了，给饲料箱补食物
+Tired · needs a bed,Tired · needs a bed,精力不足，准备一张床
+Resting,Resting,休息中
+Hauling %s,Hauling %s,正在搬运%s
+Restock supplies,Restock supplies,缺少原料，请补充库存
++%d %s → %s,+%d %s → %s,上批：%d 份%s → %s
+Looking for cargo,Looking for cargo,正在寻找可搬运物资
+Needs job: %s,Needs job: %s,在附近安排匹配工位：%s
+KO,KO,倒下

@@ -196,6 +196,9 @@ func run() -> void:
 	game.pals.erase(lo_p); lo_p.free()
 	game.pals.erase(hi_p); hi_p.free()
 
+	check("orb stand rejects overlap and out-of-range targets",
+		not Player.facing_orb_in_range(0.39) and Player.facing_orb_in_range(0.4)
+		and Player.facing_orb_in_range(5.0) and not Player.facing_orb_in_range(5.01))
 	# sphere launcher: slings the selected ball at the kin on the facing line
 	game.add_item("orb_launcher", 1)
 	game.add_item("kin_orb", 2)
@@ -4049,6 +4052,15 @@ func run() -> void:
 		game.tick_production(1.0)
 	check("farm produces", farm_ok and farm_st["store"].get("red_berries", 0) > berry0,
 		"red_berries %d->%d (site stockpile)" % [berry0, farm_st["store"].get("red_berries", 0)])
+	check("work report records actual farm deposit", farmer.last_output == "red_berries"
+		and farmer.last_quantity > 0 and farmer.last_destination == "berry_farm")
+	var prior_hunger := farmer.hunger
+	farmer.hunger = 85.0
+	check("hunger takes priority over last delivery",
+		game.hud.work_report(farmer) == tr("Hungry · refill Feed Box"))
+	farmer.hunger = prior_hunger
+	check("work report names the last stock destination",
+		game.hud.work_report(farmer).contains(tr(str(StructureData.STRUCTURES["berry_farm"]["name"]))))
 	# generator boosts powered production 1.5x
 	game.add_item("ingot", 10); game.add_item("electric_organ", 10)
 	var gen_xy: Vector2i = free_xy.call("generator")
@@ -4507,6 +4519,8 @@ func run() -> void:
 	check("hauler delivers to chest", stone_in_chests.call() >= stone0 + 3,
 		"stone %d->%d carry=%s" % [stone0, stone_in_chests.call(), str(hauler.carry)])
 
+	check("haul receipt names only deposited goods", hauler.last_output == "stone"
+		and hauler.last_destination == "chest" and hauler.last_quantity == 3)
 	# lair alpha: engages on approach, tethered to its lair
 	var la: Kin = null
 	for q in game.pals:

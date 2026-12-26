@@ -29,6 +29,7 @@ func _initialize() -> void:
 		await process_frame
 	game = main.get_node("Game")
 	game.state = "play"
+	print("campaign world_seed=%d" % game.world.seed)
 	# raids fire every ~4-7 min of game time; a probe-length session lands
 	# ~8 waves on the kinbox and buries the mission chain under raid combat.
 	# Coverage lives in the raid pins/net-verbs — this script gates the
@@ -791,8 +792,8 @@ func _orb_lane_ok(a: Vector2, b: Vector2) -> bool:
 			return false
 	return true
 
-func _catch_one(p: Kin) -> bool:
-	# stand behind: sign(player - target) == -target.dir doubles the odds.
+func _catch_one(p: Kin, required_orb := "") -> bool:
+	# stand behind: the back angle improves the odds.
 	# The stand must also see the mark — an orb can't thread a tree or rock
 	# (stumps/berries are ground cover — SHOT_BLOCKERS). A weakened mark
 	# flees, so every toss re-derives the stand; throw_sphere silently
@@ -801,6 +802,16 @@ func _catch_one(p: Kin) -> bool:
 	for toss in 3:
 		if not is_instance_valid(p) or p.mode != "wild" or p.hp <= 0:
 			return false
+		if required_orb != "":
+			# A spent stack disappears from sphere_tiers. Never silently fall
+			# back to a weaker ball after the selected tier runs out.
+			if game.item_count(required_orb) < 1:
+				game.add_item(required_orb, 1)
+				print("  fixture: +1 %s for %s toss %d" % [required_orb, p.species_id, toss + 1])
+			var index: int = game.sphere_tiers().find(required_orb)
+			if index < 0:
+				return false
+			game.player.sphere_sel = index
 		if _orb_total() < 1:
 			return false
 		# pick the stand by the ORB's rule, not the eye's: behind-angle first
@@ -814,6 +825,9 @@ func _catch_one(p: Kin) -> bool:
 			var a2: float = TAU * ang / 12.0
 			cands.append(p.pos + Vector2(cos(a2), sin(a2)) * 1.3)
 		for cand in cands:
+			# nearest_free can snap back onto the mark's own cell.
+			if not Player.facing_orb_in_range(cand.distance_to(p.pos)):
+				continue
 			var cx := int(cand.x)
 			var cy := int(cand.y)
 			if not game.world.in_bounds(cx, cy) or game.world.blocked(cx, cy):
@@ -822,21 +836,30 @@ func _catch_one(p: Kin) -> bool:
 				stand = cand
 				break
 		if stand == Vector2.ZERO:
-			return false # every approach lane clinks — mark is orb-proof here
+			print("  target=%s position=%s no clear throw" % [p.species_id, p.pos])
+			return false
 		game.player.pos = stand
 		game.player.facing = (p.pos - game.player.pos).normalized()
 		game.player.hp = game.player.max_hp # can't dodge mid-throw — eat-to-heal stand-in
+		var mark := p.species_id
 		var orbs_before := _orb_total()
 		game.player.throw_sphere(true)
 		if _orb_total() >= orbs_before:
-			continue # nothing thrown — mark outside the cone; re-stand and chase
+			print("  target=%s stand=%s no throw" % [mark, stand])
+			continue
+		var flight: Dictionary = game.spheres_flying.back()
+		var aimed: String = flight["target"].species_id
+		var exact: bool = flight["target"] == p
 		for i in 600: # orb flight + resolve ~1.8 real-s; at ~240fps that is ~430 frames
 			await process_frame
 			if not is_instance_valid(p) or p.mode != "wild" or game.spheres_flying.is_empty():
 				break
 		for i in 10:
 			await process_frame
-		if is_instance_valid(p) and p.mode != "wild":
+		print("  target=%s stand=%s orb=%s hit=%s exact=%s result=%s chance=%s owned=%s" % [
+			mark, stand, flight["sid"], aimed, exact, flight.get("result", "unresolved"),
+			flight.get("chance", "no roll"), is_instance_valid(p) and p.mode in ["partner", "box", "bench"]])
+		if is_instance_valid(p) and p.mode in ["partner", "box", "bench"]:
 			return true # the mark itself came home — a stray catch doesn't count
 	return false
 
@@ -1502,12 +1525,6 @@ func _weaken_and_catch_orb(p: Kin, orb_id: String, tries := 2) -> bool:
 	for attempt in tries:
 		if not is_instance_valid(p) or p.mode != "wild" or p.hp <= 0:
 			return false
-		if game.item_count(orb_id) < 1:
-			game.add_item(orb_id, 1)
-			print("  fixture: +1 %s (catch retry %d)" % [orb_id, attempt])
-		var tix: int = game.sphere_tiers().find(orb_id)
-		if tix >= 0:
-			game.player.sphere_sel = tix
 		# recall the field pal first — a lv55 partner finishes a weakened
 		# mark before the orb lands, same bench _weaken does
 		var lead_w: Kin = game.party_pal()
@@ -1536,6 +1553,6 @@ func _weaken_and_catch_orb(p: Kin, orb_id: String, tries := 2) -> bool:
 					break
 		if is_instance_valid(p) and p.hp > 0 and p.mode == "wild":
 			await _tranq(p) # dart the fleeing heir — asleep marks hold the lane
-		if await _catch_one(p):
+		if await _catch_one(p, orb_id):
 			return true
 	return false

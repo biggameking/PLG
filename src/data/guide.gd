@@ -6,6 +6,12 @@ const PAGES: Array[String] = [
 """— FIELD GUIDE · Vol. I —
 SURVIVING THE ISLAND
 
+Someone pencilled a note inside the cover:
+"On my first night I took my best logger out hunting.
+I came home shivering. The woodpile was empty."
+Check BASE at the kinbox before you leave. A worker's last
+batch tells you where it went, even after a hauler moves it.
+
 You wake on the Wildmere with a box, a dream, and a growling gut.
 Eat. The red berries by the shore keep a body moving; raw food
 spoils within the hour — cook it, dry it, or staff an ice box
@@ -274,6 +280,12 @@ can pay. The Wildmere is yours; spend it.""",
 const PAGES_ZH: Array[String] = [
 """—— 野外指南 · 卷一 ——
 岛上求生
+
+扉页上留着前任守岛人的铅笔字。
+“第一晚，我带上最会伐木的那只出去打猎。
+回来时冻得直哆嗦，柴堆还是空的。”
+出门前去兽箱看看基地分工。就算木材已经被搬走，
+最近一批的记录也能告诉你，它最初存在哪儿。
 
 你在野泽醒来，带着一只箱子、一个梦和咕咕叫的肚子。
 先吃东西。岸边的红浆果能撑住身子；生食放一小时就坏——

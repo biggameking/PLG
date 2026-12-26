@@ -2249,6 +2249,28 @@ func draw_inv(r: Vector2) -> void:
 	if keys.size() > rows:
 		_scroll_btns(rr, "inv_up", "inv_dn")
 
+func work_report(w: Kin) -> String:
+	if w.hp <= 0:
+		return tr("KO")
+	if w.hunger >= 80.0:
+		return tr("Hungry · refill Feed Box")
+	if w.san < 15.0:
+		return tr("Tired · needs a bed")
+	if w.has_status("sleep"):
+		return tr("Resting")
+	if w.carry != null:
+		return tr("Hauling %s") % tr(str(ItemData.ITEMS.get(w.carry["id"], {}).get("name", w.carry["id"])))
+	if w.job_site != null and w.job_site.get("waiting_input", false):
+		return tr("Restock supplies")
+	if w.last_output != "":
+		return tr("+%d %s → %s") % [w.last_quantity, tr(str(ItemData.ITEMS.get(w.last_output, {}).get("name", w.last_output))),
+			tr(str(StructureData.STRUCTURES[w.last_destination]["name"]))]
+	if w.job_site != null:
+		return tr(str(StructureData.STRUCTURES.get(w.job_site["id"], {}).get("name", w.job_site["id"])))
+	if w.spec.get("work", {}).get("transporting", 0) > 0:
+		return tr("Looking for cargo")
+	return tr("Needs job: %s") % game.work_str(w.spec)
+
 func draw_kinbox(r: Vector2) -> void:
 	var rr := Rect2(r.x / 2 - 300, 40, 600, 540)
 	Ink.card(self, rr)
@@ -2314,11 +2336,21 @@ func draw_kinbox(r: Vector2) -> void:
 			if mine:
 				click_rects.append({"rect": wrect, "act": "base_in", "arg": wp})
 				# a guest recalls only their own hands — the wire enforces it too
-			draw_string(font, Vector2(wrect.position.x, y), tr("%s%s %s Lv%d T%d %s%s") % [tr(str(wp.spec["name"])),
+			var worker_label := tr("%s%s %s Lv%d T%d%s") % [tr(str(wp.spec["name"])),
 				"☆" if wp.lucky else "", wp.sex, wp.level, wp.talent,
-				tr(str(StructureData.STRUCTURES.get(wp.job_site["id"], {}).get("name", wp.job_site["id"]))) if wp.job_site else tr("idle"),
-				" [%s]" % tr(str(wp.ailment)) if wp.ailment != "" else ""],
+				" [%s]" % tr(str(wp.ailment)) if wp.ailment != "" else ""]
+			draw_string(font, Vector2(wrect.position.x, y), _clip_px(worker_label, 250, 11),
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Ink.RED if wp.ailment != "" else Ink.TEAL)
+			var detail := tr("idle")
+			if game.net == null or not game.net.is_client():
+				detail = work_report(wp)
+			elif wp.job_site:
+				detail = tr(str(StructureData.STRUCTURES.get(wp.job_site["id"], {}).get("name", wp.job_site["id"])))
+			var detail_size := 11
+			while detail_size > 9 and font.get_string_size(detail, HORIZONTAL_ALIGNMENT_LEFT, -1, detail_size).x > 258:
+				detail_size -= 1
+			draw_string(font, Vector2(wrect.position.x + 306, y), _clip_px(detail, 258, detail_size),
+				HORIZONTAL_ALIGNMENT_LEFT, -1, detail_size, Ink.INK_SOFT)
 			if mine:
 				click_rects.append({"rect": Rect2(wrect.position + Vector2(258, 0), Vector2(34, 17)), "act": "skills", "arg": wp})
 				draw_string(font, Vector2(wrect.position.x + 260, y), "[mv]",

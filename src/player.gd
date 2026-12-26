@@ -169,6 +169,9 @@ func launch_sphere(wd: Dictionary) -> void:
 	game.add_item(sid, -1)
 	game.sphere_fly(sid, best)
 
+static func facing_orb_in_range(distance: float) -> bool:
+	return distance >= 0.4 and distance <= 5.0
+
 # Cursor positions are viewport coordinates, including on emulated mouse taps.
 func orb_target(use_facing: bool, cursor: Vector2) -> Kin:
 	var best: Kin = null
@@ -180,7 +183,7 @@ func orb_target(use_facing: bool, cursor: Vector2) -> Kin:
 				continue
 			var off: Vector2 = p.pos - pos
 			var d := off.length()
-			if d > 5.0 or d < 0.4:
+			if not facing_orb_in_range(d):
 				continue
 			var dot := off.normalized().dot(facing.normalized())
 			if dot > bd2:
