@@ -1,6 +1,6 @@
 # Kinbound · 项目文档
 
-当前判断（2026-12-25，基于 main 的 aec052e）是**战役通路已有脚本证据，首次体验和发行准备仍待实测**。先读 [PRD](game/00_governance/game-concept-brief.md)，再按问题进入下表。接手开发先看 [当前交接](handoff/LATEST.md)。
+当前判断（2026-12-25，基于 main 的 aec052e）是**本次战役通过五塔与 EX，传说捕获 13/14，未走到协约与升星。首次体验和发行准备仍待实测**。先读 [PRD](game/00_governance/game-concept-brief.md)，再按问题进入下表。接手开发先看 [当前交接](handoff/LATEST.md)。
 
 ## Surface Status
 

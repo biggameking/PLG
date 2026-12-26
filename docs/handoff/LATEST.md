@@ -19,7 +19,7 @@ dirty_files: 0
 |范围|状态|入口与限制|
 |---|---|---|
 |数据与核心循环|Working|[本轮验证](../evidence/baseline.md)，关注跳过项及引擎日志|
-|后期流程|Partial|[历史脚本审计](../reviews/audit-78-s125-playthrough.md)，脚本有补给和跳时|
+|后期流程|Partial|[复跑 60/61](../evidence/baseline.md)，EX 已过，nibhand 六轮未捕获，协约和升星未进入|
 |新手理解与回访|Untested|[首轮试玩设计](../execution-plan/roadmap.md)，未采集真人样本|
 |平台与联机|Partial|[历史导出](../reviews/s123-export-verify.md)，非当前包验收|
 
@@ -36,4 +36,4 @@ test: godot --headless --path . -s tools/smoke_test.gd
 
 ## Next Atomic Work Package · 下一项工作
 
-先采集无辅助首局基线，分开记录派驻与产出，保留失败录像。复核探针报错后再用自动化结果作发布依据。改动同步[需求矩阵](../execution-plan/traceability-matrix.md)、[验收门槛](../game/00_governance/stage-gates.md)和证据。保留旧档及联机归属，避免在真实玩家档运行探针。
+优先复核传说捕获的出手与归属，同时采集无辅助首局基线，分开记录派驻与产出，保留失败录像。复核探针报错后再用自动化结果作发布依据。改动同步[需求矩阵](../execution-plan/traceability-matrix.md)、[验收门槛](../game/00_governance/stage-gates.md)和证据。保留旧档及联机归属，避免在真实玩家档运行探针。

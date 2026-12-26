@@ -21,7 +21,7 @@ updated: 2026-12-25
 | REQ-008 | S5 混音、昼夜、危险层、事件音已接入，天气变奏及听感待核 | src/sfx.gd | godot --headless --path . -s tools/smoke_test.gd | docs/reviews/audit-65-econ-audio.md | In-Progress |
 | REQ-009 | S6 手柄绑定、菜单导航、振动已接入，纯手柄全流程待验 | src/hud.gd | godot --headless --path . -s tools/smoke_test.gd | docs/evidence/baseline.md | In-Progress |
 | REQ-010 | 扩展 · 二阶段首领、预警、五塔、加冕与 EX | src/game.gd | godot --headless --path . -s tools/playthrough.gd | docs/reviews/audit-78-s125-playthrough.md | Done |
-| REQ-011 | 扩展 · 巢穴子嗣、协约第六席、图鉴奖励和升星祭坛 | src/game.gd | godot --headless --path . -s tools/sim_pacing.gd | docs/reviews/audit-73-ascension.md | Done |
+| REQ-011 | 扩展 · 巢穴子嗣、协约第六席、图鉴奖励和升星祭坛已有实现，连续通关复验未通过 | src/game.gd | godot --headless --path . -s tools/playthrough.gd | docs/evidence/baseline.md | In-Progress |
 | REQ-012 | 扩展 · 访客骑乘、重连归属、费用结算与返还 | src/net.gd | godot --headless --path . -s tools/smoke_test.gd | docs/reviews/audit-73-ascension.md | Done |
 | REQ-013 | 扩展 · 中文界面、数据名称、双语手册、字体回退 | locale/zh.csv | godot --headless --path . -s tools/smoke_test.gd | docs/reviews/audit-44-localization.md | Done |
 | REQ-014 | 扩展 · 触控、文本输入、窗口尺寸、键盘改键与备份恢复 | src/hud.gd | godot --headless --path . -s tools/rebind_walkthrough.gd | docs/reviews/audit-72-bind-semantics.md | Done |

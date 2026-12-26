@@ -16,6 +16,20 @@ GitHub biggameking/PLG 的 main 在本轮取样为 aec052e，独立副本初始�
 - 通过 Godot 加载当前 Game 实例，遍历 SpeciesData.SPECIES 和 SpeciesGen.SPECIES。ownable_species_count 返回 108，acquirable 为真共 94，LEGENDARY_DEN 长度 14，hatch_pool 长度 94。按 [角色骑乘入口](../../src/player.gd) 对可拥有者再判断 mountable 或鸟类体型，共 48 个候选。尚未逐种实骑。
 - 存档流程 17 项、改键 19 项、经济交互 19 项，均 0 断言失败。实测包括 F1 保存、二次 F4 加载、标题续玩、备份恢复、按键冲突拒绝、买卖和科技扣费。存档损坏用例产生读取错误。存档和经济脚本在无窗口模式取不到截图纹理，截图步骤报错，不能算作视觉验收。
 
+## 连续战役复跑 · 60/61，退出码 1
+
+在相同代码基线用 Godot 4.7.2 运行 [playthrough.gd](../../tools/playthrough.gd)。十项任务完成，包含孵化及普通试炼。五塔均攻破、加冕、EX 第四波及通关、巢主击败均通过。传说捕获最终 **13/14**。以下是本轮失败段的关键输出。
+
+```text
+heir nibhand escaped 6 catch rounds — flagged
+FAIL every legend heir caught (13/14)
+==== PLAYTHROUGH 60/61 ====
+```
+
+脚本补过纤维猎物、蛋糕、零件、试炼印记、等级和球，跳过巢穴刷新等待，并生成传说目标。自然游走的 cindchew 首轮脱逃，后来在生成目标阶段入队。nibhand 六轮未入队。每轮可能没有有效出手，现有日志无法将未命中、地形遮挡、捕获概率或脚本状态逐一分离。不能由此判定该物种无法获得。
+
+由于未满足全收集条件，后续协约与升星分支没有执行，因此本轮分母小于历史的 70。独立冒烟覆盖了缺一只不签约、三条件触发、第六席、重载保留、祭坛响应和重复召唤拒绝。**规则单测通过，连续流程未复现历史全通**。后续按[双场景复核计划](../execution-plan/roadmap.md)定位。
+
 ## 证据与产品结论的距离
 
 |证据|可以判断|仍需补齐|
