@@ -1,0 +1,25 @@
+{
+  "num": 80,
+  "repository": "PLG",
+  "repoRemote": "biggameking/PLG",
+  "family": "independent",
+  "selectedCode": "PLG5",
+  "title": "双生守望狼",
+  "surfaceMode": "dual-form-family",
+  "paletteName": "血脉苍狼靛",
+  "paletteStops": [
+    "#6881AC",
+    "#505C9B",
+    "#474582"
+  ],
+  "foregroundGlyph": "#FAF9F7",
+  "webInk": "#303B73",
+  "webInkMid": "#7C84AB",
+  "twoTone": true,
+  "selectedMaster": {
+    "file": "watermarked_img_875987530884881154.jpg",
+    "sha256": "09d500540ff9a80ff9321299575e93eb820198818704bcbf8b2bfbc1a25091e9",
+    "creativeSourceCount": 1
+  },
+  "internalOnly": false
+}
