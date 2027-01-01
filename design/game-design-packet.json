@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "gameId": "plg",
+  "repo": "biggameking/PLG",
+  "englishTitle": "Kinbound",
+  "gameTitle": "灵契野泽",
+  "platformTrack": "pc-indie",
+  "revision": "v0.1.0",
+  "status": "ready_for_review",
+  "updatedAt": "2027-01-01",
+  "ownerDevice": "mac-m3",
+  "executiveSummary": {
+    "experienceHook": "出门带谁，留谁守家？在野泽岛上削弱并投球收服 108 种可入队精灵，让擅长伐木、耕作、搬运与生火的伙伴接管营地生产，自己带着精锐小队迎战铁契五塔、EX 试炼与 14 座传说巢穴子嗣。",
+    "coreFantasy": "在昼夜与天气交替的等距沙盒岛屿上，将野生精灵转化为分工明确的营地工坊与探险战友，从亲手砍柴求生一路成长为缔结野泽协约的岛屿主宰。",
+    "sessionLength": "长线沙盒生存（单游戏日 240 秒）；短局探险/建营约 15–30 分钟，完整五塔+EX+14 传说巢穴终局为多小时持续档（当前辅助战役 70/70 通过，正常无辅助通关时长待真人样本实测）。",
+    "targetAudience": "偏好生物收集、营地自动化分工与轻动作探索的单人及熟人直连合作玩家（Godot 4.7.2，支持键鼠/手柄/触控与中英双语，原生端支持直连 IP 联机）。",
+    "revisionHighlights": [
+      "初版百科锚定 main@11b61d5d859f 的真实 GDScript 源码（src/combat.gd、src/kin.gd、src/game.gd、src/data/*.gd）与现状重建 PRD（GAME-BRIEF-001）。",
+      "严格区分「已实装并经 1068 项 smoke 测试验证的核心沙盒」（捕获、9 属性克制、13 工种营地、SAN 疾病、突袭升级与存档迁移）与「部分验证/待实测项」（无辅助首局五人观察、正常节奏耗球校验、Windows/Android 实机与双机重连）。",
+      "精确收录捕获率公式、种族成长与雕像注能公式、突袭天数平方成长曲线与运行时防泄漏硬上限，并附 Mermaid 闭环图与 2 组交互式数值曲线。"
+    ]
+  },
+  "gameplaySystems": {
+    "walkthrough30s": [
+      {
+        "timeWindow": "0s - 8s",
+        "playerSees": "野泽岛（Wildmere）清晨 8:00 出生点、随身木棒与基础精灵球（Kin Orb，球力 26）、任务指引提示建造伙伴箱（kinbox）并捕获第一只野生精灵。",
+        "playerAction": "挥棒采集木材与石料，靠近温顺型野生精灵（如 Fenjelly，基础血量 70、capturePower 40）压低血量后按瞄准键预览捕获概率并投球。",
+        "systemFeedback": "投球前实时显示目标与成功率（受残血系数 1.8 - 1.3*hpFrac 与背后 1.15x 加成影响）；命中后区分无目标、被墙体阻挡（SHOT_BLOCKERS）或挣脱，捕获成功入队并记录图鉴。",
+        "emotionalBeat": "零外部攻略门槛，几秒内完成「采集—削血—投球」的首个正向收集反馈。"
+      },
+      {
+        "timeWindow": "8s - 18s",
+        "playerSees": "建造预览虚影跟随落点，放置伙伴箱、营火、饲料箱与伙伴床；兽箱面板清晰展示每只伙伴的 13 项工种适配度与当前工作状态。",
+        "playerAction": "将刚捕获的伙伴派驻营地（mode=base），在工作台排入基础工具或新球制造队列（上限 8 格），分配另一只伙伴随队出征（mode=partner）。",
+        "systemFeedback": "驻地伙伴自动寻找伐木/手工/搬运工位并在实际交付时写入单条临时收据（last_output / last_destination / last_quantity），翻开兽箱即可看到谁添了木材、放在哪只箱子。",
+        "emotionalBeat": "从孤身苦力迈向「营地自己活起来」的分工掌控感。"
+      },
+      {
+        "timeWindow": "18s - 28s",
+        "playerSees": "屏幕提示首次营地突袭倒计时（raid_t = 180s）或地图上的铁契契约塔方向；野外精灵群落受攻击时同巢群体联动（同 home 同步进战或逃散）。",
+        "playerAction": "利用 9 属性 2.0x 克制表切出克制属性随行伙伴集火（玩家攻击为随行伙伴施加 4.0s focus_target），并注意翻滚躲避守塔 Boss 的定身预警重击（slam_windup）。",
+        "systemFeedback": "伤害按 2*atk/(atk+2*def) 与 ±10% 浮动实时跳字，2 倍克制呈金字加叹号；Boss 血量跌破 50% 触发二阶段咆哮，震屏并召唤最多 2 只低 10 级护卫。",
+        "emotionalBeat": "策略配队与即时闪避结合，既有克制爆伤爽感又有 Boss 阶段转折压迫。"
+      },
+      {
+        "timeWindow": "28s - 35s",
+        "playerSees": "夜幕降临气温下降，驻地伙伴自动寻找床位（sleep_rested）回复理智（SAN），未建床铺或长期饥饿导致 SAN 跌破 15 引发疾病警告。",
+        "playerAction": "回营补充饲料箱、升级更高等级精灵球（Mega 42 -> Giga 58 -> Ultra 75 -> Legendary 110）并查看图鉴进度（每 10 种领 2 科技点）。",
+        "systemFeedback": "形成「探险拿稀有种与科技点 -> 升级营地与高阶球 -> 挑战更高区域五塔与 14 座传说巢穴」的长线驱动。",
+        "emotionalBeat": "回家看到满满仓库与整齐营地的归属感，自然衔接到下一天的远征计划。"
+      }
+    ],
+    "loops": {
+      "microLoop": "野外探索与天气应对 → 利用属性克制与玩家集火（4s focus_target）压低野生精灵血量/挂异常 → 绕后瞄准投球（3%–97% 区间判定） → 回收战利品或带回新伙伴。",
+      "sessionLoop": "采集建营（1 主基地 + 最多 2 座前哨伙伴箱） → 派驻 13 工种伙伴驱动制造队列、牧场繁育与搬运 → 抵御周期性突袭（每 180s，可设置开关） → 制作更高阶精灵球与鞍具，推进五座铁契契约塔与 EX 试炼。",
+      "metaLoop": "双轨独立终局（已实装，正常耗时待真人验证）：轨道 A「野泽协约（tick_accord）」需同时达成五塔加冕 + EX 试炼 + 14 种传说巢穴捕获，永久将队伍上限从 5 扩至 6 并解锁升星祭坛（1 首领印记 + 2 传说球召唤带星子嗣）；轨道 B「全图鉴（tick_dex）」每 10 种发 2 科技点，集齐 108 种可拥有物种奖 3 传说球 + 2 古代零件。"
+    },
+    "decisionTensions": [
+      {
+        "title": "随队出征 vs 留守营地（核心支柱）",
+        "dilemma": "高星高工种精灵既是营地最效率的伐木/生火/搬运核心，也是攻打铁契守卫的最强战力，无法同时兼顾两边。",
+        "optionA": "带走主力打塔：显著缩短 Boss 战与二阶段清怪压力，但出门期间营地关键产线停摆或断粮。",
+        "optionB": "留守驱动营地：回家可收割大批木材、锭料与高阶球，但探险队必须靠属性克制与走位硬扛。",
+        "whyItMatters": "把「收集重复物种」和「繁育/凝聚养二队」转化为真实的经营需求，而不是纯粹堆图鉴数字。"
+      },
+      {
+        "title": "低成本多投 vs 高阶球稳抓（经济博弈）",
+        "dilemma": "野生精灵的 cap_power 随等级以 1 + 0.05*(lv-1) 膨胀，稀有幸运种（Lucky）额外乘 1.35 倍抗性，低阶球对高等级目标极易被压到 3% 保底线。",
+        "optionA": "拿 Kin Orb (26) / Mega Orb (42) 靠压血+异常+背投硬赌：单球便宜，但高概率挣脱且拖长战斗风险。",
+        "optionB": "消耗稀缺材料制造 Ultra (75) / Legendary (110) 球：大幅抬高单次捕获率，但每丢空一球都直接消耗中后期矿产。",
+        "whyItMatters": "驱动玩家持续升级工作台与矿冶产线，让工业进度直接服务于生物收集。"
+      },
+      {
+        "title": "高压榨工 vs 维持 SAN 与床位（营地风控）",
+        "dilemma": "驻地伙伴持续劳作会消耗饥饿与理智（SAN，默认 80），睡地板恢复远不如实体床铺（sleep_rested），SAN 低于 15 持续积累会触发抑郁/扭伤/溃疡/虚弱四种疾病。",
+        "optionA": "跳过床位与冷链先冲科技/军工：短期省材料，但一旦伙伴归零 SAN 陷入抑郁狂暴（berserk_t）会反噬营地秩序。",
+        "optionB": "先建床位、饲料箱与冰柜防食物腐败（spoiled_food）：前期节奏慢半拍，但换来稳定无病的高效产线。",
+        "whyItMatters": "让营地不再是零维护的数值挂机点，而是需要真实照料生态的活体基地。"
+      },
+      {
+        "title": "直奔五塔协约 vs 广撒网凑图鉴科技点（长线分流）",
+        "dilemma": "五塔加冕+EX+14 传说巢穴解锁永久第 6 席与升星祭坛，但并不要求 108 种全收集；而每捕 10 种新物种奖励 2 科技点。",
+        "optionA": "精锐速通协约线：用核心阵容直冲五塔与传说巢穴，尽早拿到 6 席队伍质变。",
+        "optionB": "广泛收集刷图鉴里程碑：靠科技点提前点出高阶建筑、鞍具与球类配方再平推。",
+        "whyItMatters": "兼顾硬核挑战玩家与休闲收集玩家的差异化路径，避免单一线性卡关。"
+      }
+    ],
+    "subsystems": [
+      {
+        "id": "capture-and-orb-ladder",
+        "name": "多因子捕获与五阶精灵球梯队（Combat.catch_chance · 已实装）",
+        "trigger": "玩家瞄准野生精灵投掷精灵球（同时在场飞行球上限 MAX_SPHERES = 16）。",
+        "rules": [
+          "球力梯队（src/data/items.gd）：Kin Orb=26、Mega Orb=42、Giga Orb=58、Ultra Orb=75、Legendary Orb=110。",
+          "目标抗性 cap_power = base * (lucky ? 1.35 : 1.0) * (1 + 0.05 * max(0, lv - 1))。",
+          "捕获率综合残血系数（1.8 - 1.3 * hp_frac）、异常状态（1.2x）、背投（1.15x）与捕获等级（1 + 0.04*(capLv-1)），最终钳制在 [3%, 97%]。"
+        ],
+        "edgeCases": "投掷路径与实体阻挡共用 World.SHOT_BLOCKERS 单一数据源，避免穿墙误捕；超 16 球同时飞行时最早投出的球自动失效以防点击刷屏泄漏。",
+        "unlockTiming": "开局持 Kin Orb，高阶球随科技树逐步解锁"
+      },
+      {
+        "id": "combat-elements-and-boss-phases",
+        "name": "9 属性克制、群落联动与 Boss 二阶段（Combat & Kin · 已实装）",
+        "trigger": "玩家、随行伙伴、野外群落或契约塔守卫交战。",
+        "rules": [
+          "9 属性克制链（elements.gd）：火克草/冰、水克火、草克地、电克水、冰克龙、地克电、暗克无、龙克暗（克制 2.0x，同属抵抗 0.5x）。",
+          "玩家命中野生目标为其挂 4.0s focus_target 引导随行伙伴集火；同巢穴（home）野生伙伴受击同步切换战/逃姿态。",
+          "守塔 Boss 血量跌破 50% 进入 Phase 2：震屏咆哮并召唤最多 2 只低 10 级临时护卫（受 MAX_PALS = 220 上限约束），并带定身重击前摇（slam_windup）。"
+        ],
+        "edgeCases": "多人联机下客户端副本（net_id > 0）禁止本地扣血，所有伤害、二阶段召唤与击杀由房主权威 pal_sync 统一下发，杜绝幽灵小怪。",
+        "unlockTiming": "开局常驻（五塔与 EX 试炼随探索解锁）"
+      },
+      {
+        "id": "base-automation-and-san",
+        "name": "13 工种营地自动化、搬运与 SAN 疾病系统（Kin & Game · 已实装）",
+        "trigger": "建造伙伴箱（最多 1 主基地 + 2 前哨）并派驻精灵。",
+        "rules": [
+          "13 类工种涵盖生火、浇水、播种、发电、手工、采集、伐木、采矿、制药、冷却、搬运、放牧与采油；定时制造队列上限 8 格。",
+          "驻地伙伴执行实际交付时更新单条收据（last_output / last_destination / last_quantity），兽箱实时可查谁产了什么、放进哪只箱子。",
+          "SAN 默认 80，连续低于 15 触发抑郁/扭伤/溃疡/虚弱疾病；抑郁伙伴 SAN 归零触发 berserk_t 狂暴；夜间寻床（sleep_rested）决定回复效率。"
+        ],
+        "edgeCases": "搬运目标箱子不可达时经 carry_hold_t 超时自动放下货物防卡死；未配置冷却冰柜的食物会腐败为 spoiled_food（售价 1）。",
+        "unlockTiming": "完成前 3 步开局任务建好伙伴箱后解锁"
+      },
+      {
+        "id": "raids-accord-and-ascension",
+        "name": "动态突袭、野泽协约与升星祭坛（Game · 已实装，正常耗时待测）",
+        "trigger": "每 180 秒触发基地突袭（设置可关闭）；达成终局三条件触发 tick_accord。",
+        "rules": [
+          "突袭强度随天数二次方递增但封顶：raid_day_bonus = min(floor(day^2 / 20), 25)，波次人数加成 raid_wave_bonus = min(floor(day / 4), 4)（基础 3 + rng(0..2)）。",
+          "野泽协约（tick_accord）要求同时满足：五座契约塔加冕 + EX 试炼完成 + 14 种巢穴传说均留有世界捕获记录，达成后永久开放第 6 个随队席位。",
+          "协约后靠近升星祭坛消耗 1 首领印记 + 2 传说球召唤带星传说子嗣，且召出后仍须玩家亲手捕获。"
+        ],
+        "edgeCases": "已有活跃升星目标时拒绝重复召唤；联机模式下访客付款失败须走退款保护，且所有不受信存档/RPC 数值经 _i/_f 过滤 NaN/非数值防存档崩坏。",
+        "unlockTiming": "突袭开局生效；协约与祭坛为中后期终局节点"
+      },
+      {
+        "id": "coop-save-and-hard-caps",
+        "name": "直连 IP 联机、旧档迁移与运行时硬上限（Net & Migrate · 部分实装待双机复验）",
+        "trigger": "原生端房主托管世界、访客凭安装标识 owner_tag 直连加入，或加载旧版 v1 存档。",
+        "rules": [
+          "房主保存岛屿世界档，访客通过 owner_tag 恢复独立队伍栏（remote_parties，最多支持 32 名访客、MAX_BENCH = 198）。",
+          "运行时严格封顶所有动态集合：MAX_PALS=220、MAX_BOX=400、MAX_DROPS=400、MAX_PROJECTILES=200、MAX_EGG_QUEUE=32、MAX_MERCH_STOCK=64。",
+          "SAVE_VER = 2 自动通过 migrate.gd 迁移历史命名旧档；F4 快速读档需二次确认（load_arm）防止误触清空进度；客户端网络镜像（net_residue）严禁覆盖本地真档。"
+        ],
+        "edgeCases": "骑乘状态（mounted_by）刻意设计为瞬态不写档，读档后伙伴回归自由随行状态；Web 端定位单人试玩，不承诺同等直连联机。",
+        "unlockTiming": "标题页与设置页常驻（双机重连与 Android 正式签名待验证）"
+      }
+    ],
+    "gameFeel": {
+      "controls": "支持键鼠（28 项全可改键 REBIND_ACTIONS）、手柄（独立事件不被键盘改键覆盖）与移动端触控虚拟摇杆/动词区；支持中英文实时切换与 4 档整数友好窗口尺寸（1280x720 至 2560x1440）。",
+      "peakMoments": [
+        "残血+异常+背投三重加成叠满，用高阶球在 90%+ 绿区一发拿下稀有的发光 Lucky 巨型变异种或传说子嗣。",
+        "远征归来打开兽箱，看到驻地伙伴把伐木、矿锭与料理整齐堆满仓库的自动化收获感。",
+        "精准翻滚躲开铁契守卫二阶段定身重击，用 2.0x 属性克制打穿五塔并正式缔结野泽协约解锁第 6 席。"
+      ],
+      "failurePenalty": "玩家战败留下死亡掉落包可折返回收；驻地伙伴力竭进入伙伴箱倒计时复活（revive_t）；可通过换人、换岗或暂时关闭突袭（settings.raids=false）平滑度过低谷，不强制删档重来。"
+    }
+  },
+  "numericalDesign": {
+    "designPhilosophy": "所有战斗、捕获与突袭公式集中收敛在单一权威模块 src/combat.gd 中，平衡模拟器（tools/sim_balance.gd）与正式游戏调用同一份代码以防文档与实装脱节；通过等级线性+资质微调+雕像注能提供平缓可控的养成斜率，同时用等级抗性系数驱动五阶精灵球工业升级。",
+    "formulas": [
+      {
+        "id": "kin-stat-growth",
+        "name": "伙伴基础属性成长公式（已实装 · combat.gd & kin.gd）",
+        "expression": "Stat = base * (1 + (level - 1) * 0.08) * (1 + talent * 0.002) * (1 + soul_boost * 0.04)",
+        "rationale": "每升 1 级固定提供 +8% 基础成长保证升级体感明确；0–100 资质（talent）提供最多 +20% 长期繁育上限，10 级雕像注能（soul_boost）再提供最高 +40% 后期定向培养空间。",
+        "parameters": [
+          {
+            "symbol": "base",
+            "meaning": "物种基础生命/攻击/防御值（如 Fenjelly 为 70）",
+            "defaultValue": 70,
+            "range": "40 - 150"
+          },
+          {
+            "symbol": "level",
+            "meaning": "伙伴当前等级",
+            "defaultValue": 1,
+            "range": "1 - 50"
+          },
+          {
+            "symbol": "talent",
+            "meaning": "个体随机资质（0..100）",
+            "defaultValue": 50,
+            "range": "0 - 100"
+          },
+          {
+            "symbol": "soul_boost",
+            "meaning": "雕像注能层数（每层 +4%）",
+            "defaultValue": 0,
+            "range": "0 - 10"
+          }
+        ]
+      },
+      {
+        "id": "combat-damage",
+        "name": "战斗伤害结算公式（已实装 · combat.gd）",
+        "expression": "Dmg = max(1, round((power * 2 * atk / max(1, atk + 2 * def)) * mult * rng[0.9..1.1]))",
+        "rationale": "采用攻防比值衰减模型避免高防零伤或低防秒杀，再叠乘 9 属性 2.0x/0.5x 克制倍率与 ±10% 浮动，让属性配队权重高于单纯数值碾压。",
+        "parameters": [
+          {
+            "symbol": "atk",
+            "meaning": "攻击方当前攻击力",
+            "defaultValue": 100,
+            "range": "20 - 800"
+          },
+          {
+            "symbol": "def",
+            "meaning": "防御方当前防御力",
+            "defaultValue": 70,
+            "range": "10 - 600"
+          },
+          {
+            "symbol": "mult",
+            "meaning": "属性克制倍率（2.0 / 1.0 / 0.5，双属性叠乘）",
+            "defaultValue": 1,
+            "range": "0.25 - 4.0"
+          }
+        ]
+      },
+      {
+        "id": "capture-probability",
+        "name": "多因子捕获成功率公式（已实装 · combat.gd）",
+        "expression": "P = clamp((spherePower * (1.8 - 1.3 * hpFrac) * statusBonus * backBonus * (1 + 0.04*(capLv-1))) / (capPower * 1.6), 0.03, 0.97)",
+        "rationale": "将压血（最高 1.8x）、异常（1.2x）、背投（1.15x）与五阶精灵球（26/42/58/75/110）直接转化为透明概率，并用 [3%, 97%] 双端钳制保留微弱悬念与绝不 0% 绝望。",
+        "parameters": [
+          {
+            "symbol": "spherePower",
+            "meaning": "球力（Kin 26 / Mega 42 / Giga 58 / Ultra 75 / Legendary 110）",
+            "defaultValue": 26,
+            "range": "26 - 110"
+          },
+          {
+            "symbol": "hpFrac",
+            "meaning": "目标当前剩余血量比例（0.0 - 1.0）",
+            "defaultValue": 0.25,
+            "range": "0.05 - 1.0"
+          },
+          {
+            "symbol": "capPower",
+            "meaning": "目标捕获抗性 base * (lucky?1.35:1) * (1 + 0.05*(lv-1))",
+            "defaultValue": 68,
+            "range": "40 - 450"
+          }
+        ]
+      },
+      {
+        "id": "raid-escalation",
+        "name": "营地突袭天数升级公式（已实装 · combat.gd）",
+        "expression": "raidDayBonus = min(floor(day^2 / 20), 25); raidWaveBonus = min(floor(day / 4), 4)",
+        "rationale": "天数二次方缓起让第 1 天木棒+初始羊即可稳过，中后期快速抬高突袭等级逼迫基地升级防御，并在第 23 天封顶 +25 级、第 16 天封顶 +4 只防无限膨胀。",
+        "parameters": [
+          {
+            "symbol": "day",
+            "meaning": "当前游戏天数（每日 DAY_LEN = 240s）",
+            "defaultValue": 1,
+            "range": "1 - 30"
+          },
+          {
+            "symbol": "raid_t",
+            "meaning": "突袭波次基础倒计时（秒）",
+            "defaultValue": 180,
+            "range": "180 (固定)"
+          }
+        ]
+      }
+    ],
+    "pacingTargets": [
+      {
+        "milestone": "任务 0–2 · 落脚建营（已实装任务链）",
+        "targetValue": "建伙伴箱 + 累计捕获 3 只 + 基地派驻 >= 1 只",
+        "designIntent": "首日 240 秒内跑通「采集—捕获—派驻」第一闭环，让玩家直观看见营地分工价值。"
+      },
+      {
+        "milestone": "任务 3–6 · 营地经营成型（已实装任务链）",
+        "targetValue": "伐木场 + 制球 + 牧场 + 伙伴床全线就位",
+        "designIntent": "引入工种匹配、饲料供给、搬运收据与床位 SAN 维持，把单人求生过渡为可持续生产基地。"
+      },
+      {
+        "milestone": "任务 7–9 · 精英、孵化与试炼（已实装任务链）",
+        "targetValue": "击败精英 + 牧场产蛋孵化 + 完成试炼标记",
+        "designIntent": "引导玩家接触繁育（注意蛋糕消耗）、高阶球制造与契约塔首战，建立中后期目标感。"
+      },
+      {
+        "milestone": "终局双轨 · 野泽协约与全图鉴（辅助战役 70/70 通过，正常耗时待测）",
+        "targetValue": "五塔 + EX + 14 传说巢穴解锁 6 席；108 种可拥有物种全图鉴",
+        "designIntent": "提供可分支的长线终局与升星祭坛复刷，不强迫全图鉴即可签订协约。"
+      }
+    ],
+    "economyAndInflation": {
+      "curveShape": "受硬上限与五阶球矿产消耗约束的阶梯式沙盒成长曲线",
+      "sources": [
+        "13 类工种驻地伙伴自动产出（木材、石料、矿石、羊毛、蜂蜜、农作物、制药等）。",
+        "野外探索宝箱（藏宝图 treasure_map）、通缉悬赏即时金币（bounty）、商旅交易与告示板委托。",
+        "图鉴里程碑（每 10 种 +2 科技点，108 种满图鉴奖 3 传说球 + 2 古代零件）。"
+      ],
+      "sinks": [
+        "五阶精灵球持续消耗（尤其捕获高等级/Lucky/传说子嗣时的高阶球损耗）。",
+        "升星祭坛重复召唤门票（每次消耗 1 首领印记 + 2 传说球）。",
+        "食物消耗与无冷链腐败（spoiled_food）、繁育蛋糕消耗、装备与前哨基地基建（最多 3 基地）。"
+      ],
+      "antiInflationGuardrails": "所有动态实体与库存均有源码硬上限（MAX_PALS=220、MAX_BOX=400、MAX_DROPS=400、MAX_EGG_QUEUE=32、MAX_MERCH_STOCK=64）；高等级目标捕获抗性随等级以 1+0.05*(lv-1) 递增倒逼升级高阶球；营地工作受饥饿、床位与 SAN 疾病反制，避免无限白嫖挂机通胀。"
+    },
+    "boundaryChecks": [
+      {
+        "scenario": "Lv50 幸运种（Lucky）用基础 Kin Orb (26) 强行满血捕获",
+        "outcome": "cap_power 膨胀至 base * 1.35 * 3.45 = 4.66x，公式原始值远低于 0.03，经 clampf(raw, 0.03, 0.97) 兜底在 3% 而不出现负概率或 NaN，有效迫使玩家走五阶球升级梯队。",
+        "verdict": "safe"
+      },
+      {
+        "scenario": "深度存档第 30 天以后的突袭波次与实体数量膨胀",
+        "outcome": "raid_day_bonus 在第 23 天封顶 +25 级，raid_wave_bonus 在第 16 天封顶 +4 只，且全局受 MAX_PALS = 220 与 MAX_PROJECTILES = 200 硬顶保护，防止帧率雪崩与内存泄漏。",
+        "verdict": "safe"
+      },
+      {
+        "scenario": "客户端联机伪造伤害、存档损坏或 NaN 注入",
+        "outcome": "客户端副本（net_id > 0）禁止本地结算击杀与二阶段；所有存档与 RPC 数值经 _i/_f 过滤非有限数；客户端网络镜像（net_residue）禁止覆盖本地真档；但双机断线重连全流程仍待实机复验。",
+        "verdict": "watch"
+      },
+      {
+        "scenario": "无辅助新手首局理解与正常速度下传说耗球经济体验",
+        "outcome": "目前仅完成 1068 项脚本 smoke 测试与辅助战役 70/70，尚未采集 5 人无辅助首局样本与正常节奏下的耗球/和平模式对比数据，存在新手漏看营地分工因果的风险。",
+        "verdict": "watch"
+      }
+    ]
+  },
+  "visualizations": [
+    {
+      "id": "kinbound-core-loop",
+      "title": "Kinbound 灵契野泽 · 捕获—营地分工—协约终局闭环",
+      "type": "mermaid",
+      "caption": "基于 src/game.gd、src/combat.gd 与 docs/game/01_design/core-loop.md 绘制的核心玩法与双轨终局结构。",
+      "mermaidSource": "flowchart TD\n    A[\"野泽岛探索与采集\"] -->|\"9 属性克制 + 4s 集火压血\"| B[\"多因子瞄准投球 3%-97%\"]\n    B -->|\"捕获成功 108 种可入队\"| C{\"伙伴去向决策\"}\n    C -->|\"留守营地 mode=base\"| D[\"13 工种自动生产与搬运收据\"]\n    D -->|\"维持床位/饲料/SAN 防疾病\"| E[\"制造五阶精灵球与鞍具 队列上限 8\"]\n    E --> A\n    C -->|\"随队出征 mode=partner\"| F[\"挑战铁契五塔与 EX 试炼\"]\n    F -->|\"Boss 50% 血二阶段召唤\"| G[\"五塔加冕 + EX + 14 传说巢穴\"]\n    G -->|\"触发 tick_accord\"| H[\"野泽协约：永久 6 席 + 升星祭坛\"]\n    B -->|\"每 10 种 +2 科技点\"| I[\"图鉴轨道 tick_dex 108 种全收集\"]"
+    },
+    {
+      "id": "kinbound-catch-chance-curve",
+      "title": "五阶精灵球捕获率随目标残血比例变化曲线（%）",
+      "type": "interactive-curve",
+      "caption": "严格按 src/combat.gd 的 catch_chance 与 cap_power 公式绘制（以基础 capturePower=40 的普通种为基准，无异常/正面投掷，钳制区间 3%–97%）。",
+      "curveConfig": {
+        "xLabel": "目标剩余血量百分比（%）",
+        "yLabel": "单次捕获成功率（%）",
+        "xValues": [
+          10,
+          25,
+          40,
+          55,
+          70,
+          85,
+          100
+        ],
+        "sliders": [
+          {
+            "key": "targetLv",
+            "label": "野生目标等级（影响抗性 1+0.05*(Lv-1)）",
+            "min": 1,
+            "max": 50,
+            "step": 5,
+            "default": 15
+          },
+          {
+            "key": "capLevel",
+            "label": "玩家捕获等级加成（每级 +4%）",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "default": 1
+          }
+        ],
+        "series": [
+          {
+            "name": "Kin Orb 标准球（球力 26）",
+            "color": "#4d9de0",
+            "formulaJs": "Math.min(97, Math.max(3, 100 * (26 * (1.8 - 1.3 * x / 100) * (1 + 0.04 * (capLevel - 1))) / (40 * (1 + 0.05 * (targetLv - 1)) * 1.6)))"
+          },
+          {
+            "name": "Giga Orb 高级球（球力 58）",
+            "color": "#e8d44d",
+            "formulaJs": "Math.min(97, Math.max(3, 100 * (58 * (1.8 - 1.3 * x / 100) * (1 + 0.04 * (capLevel - 1))) / (40 * (1 + 0.05 * (targetLv - 1)) * 1.6)))"
+          },
+          {
+            "name": "Legendary Orb 传说球（球力 110）",
+            "color": "#e64533",
+            "formulaJs": "Math.min(97, Math.max(3, 100 * (110 * (1.8 - 1.3 * x / 100) * (1 + 0.04 * (capLevel - 1))) / (40 * (1 + 0.05 * (targetLv - 1)) * 1.6)))"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kinbound-stat-growth-curve",
+      "title": "伙伴属性随等级、资质（Talent）与雕像注能成长曲线（点）",
+      "type": "interactive-curve",
+      "caption": "严格按 src/combat.gd 的 stat_at 与 src/kin.gd 的 soul_boost（每层 +4%）绘制：对比 0 / 50 / 100 资质在 1–50 级的属性成长差距。",
+      "curveConfig": {
+        "xLabel": "伙伴等级（Lv）",
+        "yLabel": "实际属性数值（点）",
+        "xValues": [
+          1,
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "sliders": [
+          {
+            "key": "baseStat",
+            "label": "种族基础属性值（点，Fenjelly 默认 70）",
+            "min": 50,
+            "max": 120,
+            "step": 10,
+            "default": 70
+          },
+          {
+            "key": "soulBoost",
+            "label": "雕像注能层数（0–10 层，每层 +4%）",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "default": 0
+          }
+        ],
+        "series": [
+          {
+            "name": "普通资质个体（Talent 0）",
+            "color": "#94a3b8",
+            "formulaJs": "baseStat * (1 + (x - 1) * 0.08) * (1 + soulBoost * 0.04)"
+          },
+          {
+            "name": "中等资质个体（Talent 50）",
+            "color": "#38bdf8",
+            "formulaJs": "baseStat * (1 + (x - 1) * 0.08) * (1 + 50 * 0.002) * (1 + soulBoost * 0.04)"
+          },
+          {
+            "name": "满资质个体（Talent 100）",
+            "color": "#f59e0b",
+            "formulaJs": "baseStat * (1 + (x - 1) * 0.08) * (1 + 100 * 0.002) * (1 + soulBoost * 0.04)"
+          }
+        ]
+      }
+    }
+  ],
+  "contentHash": "2c89ce7e011024587c7825e8bc27c6717cceffbc4dcd4bd83a2ee2a31bc39250"
+}
