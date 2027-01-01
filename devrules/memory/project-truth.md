@@ -21,11 +21,75 @@ Compact project-local source of truth for **Kinbound (`PLG`)**. Not a transcript
 ## Truth Ledger
 
 <!-- DEVRULES:PROJECT-TRUTH-LEDGER-START -->
-- **PT-001 — Species & mount counts**: Active (`repository`, 2026-12-26). 120 species records include **108 party-eligible** (94 standard + 14 legendary lair paths); 48 meet land/flying mount body rules (actual mount requires status/saddle/distance). Source: `docs/game/00_governance/game-concept-brief.md`, `docs/evidence/baseline.md`.
-- **PT-002 — Reconstructed PRD boundary**: Active (`repository`, 2026-12-26). Original PRD was absent on readable trunk; `docs/game/00_governance/game-concept-brief.md` (`Draft`) reconstructs scope from `ROADMAP.md`, `store/page.md`, and `docs/execution-plan/traceability-matrix.md`.
-- **PT-003 — Verified campaign vs untested human pacing**: Active (`repository`, 2026-12-26). Assisted campaign (70/70) and smoke checks (1068/0/1) pass; normal-player pacing, throw clarity, and unassisted 5-player first session are NOT yet verified. Source: `docs/evidence/optimization.md`, `docs/handoff/LATEST.md`.
-- **PT-004 — Platform & co-op scope**: Active (`repository`, 2026-12-26). Windows single-player is full-experience baseline; Web (`ea61efa`) verified for canvas fitting & save/reload; Web does NOT promise native co-op; Android formal signing/store release remain unverified.
-- **PT-005 — Godot docs isolation**: Active (`repository`, 2026-12-26). `docs/.gdignore` keeps all Markdown documentation out of Godot resource imports. Uncommitted local art/scene work (`scenes/README.md`, `style_slice/`) must remain preserved and excluded from doc commits.
+### PT-001 — Species & mount counts
+
+- Kind: observed-fact
+- Claim: 2026-12-26 project record · 120 species records include **108 party-eligible** (94 standard + 14 legendary lair paths); 48 meet land/flying mount body rules (actual mount requires status/saddle/distance). Source: `docs/game/00_governance/game-concept-brief.md`, `docs/evidence/baseline.md`.
+- Authority: repository
+- Verification: observed
+- Scope: repository
+- State: active
+- Freshness: durable
+- Source: docs/game/00_governance/game-concept-brief.md and docs/evidence/baseline.md
+- Last confirmed: 2026-12-26
+- Consequence: Recount from data and mount rules on changes.
+- Relations: none
+
+### PT-002 — Reconstructed PRD boundary
+
+- Kind: observed-fact
+- Claim: 2026-12-26 project record · Original PRD was absent on readable trunk; `docs/game/00_governance/game-concept-brief.md` (`Draft`) reconstructs scope from `ROADMAP.md`, `store/page.md`, and `docs/execution-plan/traceability-matrix.md`.
+- Authority: repository
+- Verification: observed
+- Scope: repository
+- State: active
+- Freshness: durable
+- Source: docs/game/00_governance/game-concept-brief.md
+- Last confirmed: 2026-12-26
+- Consequence: Keep the reconstructed brief in Draft until separately accepted.
+- Relations: none
+
+### PT-003 — Verified campaign vs untested human pacing
+
+- Kind: observed-fact
+- Claim: 2026-12-26 project record · Assisted campaign (70/70) and smoke checks (1068/0/1) pass; normal-player pacing, throw clarity, and unassisted 5-player first session are NOT yet verified. Source: `docs/evidence/optimization.md`, `docs/handoff/LATEST.md`.
+- Authority: repository
+- Verification: observed
+- Scope: repository
+- State: active
+- Freshness: durable
+- Source: docs/evidence/optimization.md and the handoff at d928063
+- Last confirmed: 2026-12-26
+- Consequence: Separate the assisted campaign from normal saves and unassisted sessions.
+- Relations: none
+
+### PT-004 — Platform & co-op scope
+
+- Kind: observed-fact
+- Claim: 2026-12-26 project record · Windows single-player is full-experience baseline; Web (`ea61efa`) verified for canvas fitting & save/reload; Web does NOT promise native co-op; Android formal signing/store release remain unverified.
+- Authority: repository
+- Verification: observed
+- Scope: repository
+- State: active
+- Freshness: durable
+- Source: ea61efa and docs/handoff/LATEST.md at d928063
+- Last confirmed: 2026-12-26
+- Consequence: No store readiness, device or co-op acceptance follows from Web testing.
+- Relations: none
+
+### PT-005 — Godot docs isolation
+
+- Kind: observed-fact
+- Claim: 2026-12-26 project record · `docs/.gdignore` keeps all Markdown documentation out of Godot resource imports. Uncommitted local art/scene work (`scenes/README.md`, `style_slice/`) must remain preserved and excluded from doc commits.
+- Authority: repository
+- Verification: observed
+- Scope: repository
+- State: active
+- Freshness: durable
+- Source: docs/.gdignore and the 2026-12-26 project record
+- Last confirmed: 2026-12-26
+- Consequence: Check actual local changes anew. Keep other contributors’ assets separate.
+- Relations: none
 <!-- DEVRULES:PROJECT-TRUTH-LEDGER-END -->
 
 ## Historical Candidate Inbox

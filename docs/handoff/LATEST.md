@@ -3,22 +3,24 @@ doc_id: HANDOFF-LATEST
 doc_role: handoff
 status: Active
 owner: engineering
-updated: 2026-12-26
-head_sha: d928063
+updated: 2027-01-01
+head_sha: 11b61d5d859f
 branch: main
-verified_at: 2026-12-26
-dirty_files: 6
 ---
 
 # Kinbound · 下一次接手
 
-当前 `main@d928063` 已同步 `ea61efa`（Web 画布铺满视口与刷新续玩验证）及 `d928063`（PRD、商店文案、首局研究与 18 行追踪矩阵对齐证据）。工作树保留未提交本地资产/配置（`scenes/README.md`、`style_slice/`、`devrules/` 等），文档提交禁止误暂存业务素材。
+本次核对 `main@11b61d5d859f` 的文档入口。接手时先检查当前分支和工作区。
+
+2026-12-26 的 `main@d928063` 交接记录涵盖 `ea61efa`（Web 画布铺满视口与刷新续玩验证）及 `d928063`（PRD、商店文案、首局研究与 18 行追踪矩阵对齐证据）。当时工作树保留未提交本地资产和配置（`scenes/README.md`、`style_slice/`、`devrules/` 等），文档提交禁止误暂存业务素材。
 
 ## Reality Matrix
 
+下表沿用 2026-12-26 的结果。辅助战役、无辅助首局与不同设备各自验收。
+
 |范围|状态|入口与限制|
 |---|---|---|
-|数据与核心循环|Working|[本轮验证](../evidence/optimization.md)，smoke 1068/0/1；关注跳过项及引擎日志|
+|数据与核心循环|Working|[当时的验证记录](../evidence/optimization.md)，smoke 1068/0/1；关注跳过项及引擎日志|
 |后期流程|Partial|[辅助战役 70/70](../evidence/optimization.md)，14 种子嗣、协约和升星通过，正常耗时待测|
 |新手理解与回访|Untested|[首轮试玩设计](../execution-plan/roadmap.md)，未采集真人样本|
 |平台与联机|Partial|[三端导出](../evidence/optimization.md)，Web 视口与刷新续玩已验，Windows/Android 实机与双机重连待测|
